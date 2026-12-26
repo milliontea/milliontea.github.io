@@ -1,0 +1,22 @@
+// İnsanlar: parçalı bedenler, tek kovada çizilir. Duruş her karede hesaplanır.
+import * as T from './three.min.js'; import { lin } from './dunya.js';
+const PARTS = ['govde', 'yelek', 'onluk', 'etek', 'kol', 'onkol', 'bacak', 'baldir', 'ayakkabi', 'kafa', 'biyik', 'sac', 'kasket', 'takke', 'uzunsac', 'basortu', 'poset', 'fotograf', 'tepsi', 'bardak', 'bosbardak'];
+const A = new T.Matrix4(), B = new T.Matrix4(), C = new T.Matrix4(), E = new T.Euler(), V = new T.Vector3(), pick = a => a[Math.random() * a.length | 0];
+const SKIN = [0xf0c19a, 0xe2a877, 0xc98a5c, 0x9a6440, 0xf4cfae], SHIRT = [0xf2ead8, 0x3f6f9a, 0xc8553a, 0x5a7a4a, 0xe0b04a, 0x7a4a6a, 0x2f4f5f, 0xd98a8a, 0x8a9ab0, 0x9c2f2a], PANT = [0x2b3444, 0x4a4038, 0x6b5a48, 0x39424e, 0x1f2a3a], HAIR = [0x2a1c14, 0x4a2f1c, 0x1a1614, 0x8a8078, 0x6b3f20];
+export const look = (o = {}) => { const w = Math.random() < .45, h = pick(HAIR); return { skin: pick(SKIN), shirt: pick(SHIRT), pant: pick(PANT), hair: h, shoe: pick([0x2a1c14, 0xf0f0ea, 0x7a3a24]), top: w ? pick(['uzunsac', 'uzunsac', 'basortu']) : pick(['sac', 'sac', 'kasket', 'takke']), cap: pick(SHIRT), must: !w && Math.random() < .5, skirt: w && Math.random() < .5, vest: !w && Math.random() < .3 ? pick(PANT) : 0, item: pick(['poset', 'poset', 'fotograf', '', '']), itemC: pick(SHIRT), k: w ? .95 : 1 + Math.random() * .05, ...o }; };
+export class Crowd {
+  constructor(w, max) { this.w = w; this.b = {}; for (const p of PARTS) this.b[p] = w.inst(p, max * (/kol|bacak|baldir|ayak/.test(p) ? 2 : 1) + (/bardak/.test(p) ? 60 : 1), !/yelek|biyik/.test(p)); this.cl = {}; }
+  begin() { for (const p in this.b) this.b[p].n = 0; }
+  put(p, m, tint, L) { const b = this.b[p]; if (b.n >= b.max) return; const i = b.n++; m.toArray(b.m.instanceMatrix.array, i * 16); const c = this.cl[tint] ||= lin(tint); b.iT.array.set(c, i * 3); b.iL.array[i * 2] = L[0]; b.iL.array[i * 2 + 1] = L[1]; }
+  end() { for (const p in this.b) { const b = this.b[p]; b.m.count = b.n; b.m.visible = b.n > 0; b.s && (b.s.count = b.n, b.s.visible = b.n > 0); if (b.n) for (const a of [b.m.instanceMatrix, b.iT, b.iL]) { a.clearUpdateRanges(); a.addUpdateRange(0, b.n * a.itemSize); a.needsUpdate = true; } } }
+  // p: {x,z,h yön, ph adım fazı, v hız 0..1.6, lean, l görünüş, carry, wave}
+  draw(p, t) {
+    const l = p.l, L = this.w.light(p.x, p.z), v = Math.min(1.5, p.v / 3.2), s = Math.sin(p.ph), bob = Math.abs(Math.cos(p.ph)) * .05 * v, k = l.k || 1, idle = 1 - Math.min(1, v * 3), br = Math.sin(t * 1.8 + (p.id || 0)) * .008 * idle;
+    A.makeRotationY(p.h).setPosition(p.x, (.81 * k) - .015 + bob - .03 * v, p.z).scale(V.set(k, k, k)); const loc = (par, x, y, z, rx, ry, rz) => { E.set(rx || 0, ry || 0, rz || 0, 'YXZ'); return new T.Matrix4().makeRotationFromEuler(E).setPosition(x, y, z).premultiply(par); };
+    for (const sd of [-1, 1]) { const a = s * sd * .75 * v, kn = Math.max(0, -Math.cos(p.ph) * sd) * 1.15 * v + .04, hip = loc(A, sd * .092, 0, 0, -a), sh = loc(hip, 0, -.38, 0, kn); if (!l.skirt) { this.put('bacak', hip, l.pant, L); } this.put('baldir', sh, l.skirt ? l.skin : l.pant, L); this.put('ayakkabi', loc(sh, 0, 0, 0, -kn * .35 + a * .4), l.shoe, L); }
+    const to = loc(A, 0, .02, 0, .1 * v + (p.lean || 0), s * .1 * v, (p.roll || 0)); this.put('govde', to, l.shirt, L); if (l.vest) this.put('yelek', to, l.vest, L); if (l.apron) this.put('onluk', to, 0xffffff, L); if (l.skirt) this.put('etek', to, l.pant, L);
+    for (const sd of [-1, 1]) { let rx = s * sd * .8 * v, rz = sd * .12, el = -.25 - .75 * v; if (p.carry && sd < 0) { rx = -1.15 + (p.sw || 0) * .1; rz = -.5; el = -.75; } else if (p.wave && sd > 0) { rx = -2.7; rz = .35 + Math.sin(t * 9) * .3; el = -.35; } else if (p.hands) { rx = -.5; el = -1.1 + Math.sin(t * 2.4 + sd + p.id) * .15; rz = sd * -.08; }
+      const u = loc(to, sd * .225, .405 + br, 0, rx, 0, rz), f = loc(u, 0, -.27, 0, el); this.put('kol', u, l.shirt, L); this.put('onkol', f, l.sleeve || l.skin, L); if (p.carry && sd < 0) p.hand = V.set(0, -.29, 0).applyMatrix4(f).clone(); if (sd > 0 && l.item && !p.wave) this.put(l.item, loc(f, 0, -.27, 0, -rx - el), l.itemC, L); }
+    const hd = loc(to, 0, .535 + br, .01, -.1 * v + (p.nod || 0), p.look || 0); this.put('kafa', hd, l.skin, L); if (l.must) this.put('biyik', hd, l.hair, L); if (l.top == 'kasket' || l.top == 'takke') { this.put('sac', loc(hd, 0, -.004, 0).scale(V.set(.985, .93, .985)), l.hair, L); this.put(l.top, hd, l.cap, L); } else this.put(l.top, hd, l.top == 'basortu' ? l.cap : l.hair, L); return L;
+  }
+}
