@@ -26,7 +26,7 @@ export class World {
     lm.colorSpace = T.SRGBColorSpace; lm.minFilter = lm.magFilter = T.LinearFilter; lm.generateMipmaps = false;
     this.mat = new T.ShaderMaterial({ uniforms: { ...this.uni, tx: { value: ta }, lm: { value: lm } }, vertexShader: `in vec2 l;in vec4 c;out vec2 vU,vL;out vec3 vC,vW;flat out float vA;void main(){vU=uv;vL=l;vC=pow(c.rgb/255.,vec3(2.2));vA=c.a;vW=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
       fragmentShader: `uniform sampler2DArray tx;uniform sampler2D lm;in vec2 vU,vL;in vec3 vC,vW;flat in float vA;${LIGHT}
-void main(){vec4 t=texture(tx,vec3(vU,vA));vec3 a=vA==7.?t.r*mix(vec3(.94,.9,.8),vC,t.g):t.rgb*vC;vec3 L=texture(lm,vL).rgb*6.;vec3 v=cameraPosition-vW;float d=length(v);v/=d;vec3 c=a*(L+vec3(.045,.035,.025));
+void main(){vec4 t=texture(tx,vec3(vU,vA));vec3 a=vA==7.?t.r*mix(vec3(.94,.9,.8),vC,t.g):t.rgb*vC;vec3 L=texture(lm,vL).rgb*3.;vec3 v=cameraPosition-vW;float d=length(v);v/=d;vec3 c=a*(L+vec3(.045,.035,.025));
 if(vA==9.){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));float f=pow(1.-abs(dot(n,v)),3.);c+=vec3(.55,.72,.9)*(.1+.6*f)*(.4+L*.5);}
 c=fogc(c,d,v);gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>

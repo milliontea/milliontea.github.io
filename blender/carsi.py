@@ -230,4 +230,19 @@ if BAK:
     bpy.context.view_layer.objects.active = W; W.select_set(True); S.render.threads_mode = 'AUTO'; S.cycles.use_denoising = True
     bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, margin=2, use_clear=True); a = np.zeros(RES * RES * 4, 'f'); im.pixels.foreach_get(a); np.save('/tmp/claude-0/s/642977501067/scratchpad/lm.npy', a.reshape(RES, RES, 4)[..., :3].astype('f2')); a = a.reshape(RES, RES, 4)[::-1, :, :3]
     print('en yüksek', np.percentile(a, [50, 90, 99, 99.9]).round(2), 'süre', round(time.time() - T0), flush=True)
-    Image.fromarray((np.clip(a / 6, 0, 1) ** (1 / 2.2) * 255).round().astype('u1')).save(GD + '/isik.jpg', quality=88, subsampling=0); print('ışık KB', os.path.getsize(GD + '/isik.jpg') // 1024)
+if BAK or 'temizle' in sys.argv:  # lekeleri ada sınırlarını aşmadan süz, gölgeleri aç
+    f = np.load('/tmp/claude-0/s/642977501067/scratchpad/lm.npy').astype('f4'); RES = f.shape[0]; idm = np.zeros((RES, RES), 'i4')
+    for i, (x, y, w_, h_, fl) in PK.items(): idm[y + 1:y + h_ - 1, x + 1:x + w_ - 1] = i + 1
+    g = np.log(np.maximum(f, 0) + .03)
+    for stp, sg in ((1, .75), (2, .5), (4, .36), (1, .3)):
+        lum = g.mean(2); num = g.copy(); den = np.ones((RES, RES), 'f4')
+        for dy in range(-2, 3):
+            for dx in range(-2, 3):
+                if not (dx or dy): continue
+                r = (dy * stp, dx * stp); same = np.roll(idm, r, (0, 1)) == idm; w = np.where(same, np.exp(-((np.roll(lum, r, (0, 1)) - lum) / sg) ** 2 - (dx * dx + dy * dy) / 5), 0).astype('f4'); num += np.roll(g, r, (0, 1)) * w[..., None]; den += w
+        g = num / den[..., None]
+    f = np.maximum(np.exp(g) - .03, 0); f = 1.3 * f ** .7
+    hole_ = idm == 0  # aralıkları komşudan doldur
+    for _ in range(2):
+        for r in ((0, 1), (0, -1), (1, 0), (-1, 0)): q = np.roll(f, r, (0, 1)); m_ = hole_ & ~np.roll(hole_, r, (0, 1)); f[m_] = q[m_]; hole_ = hole_ & ~m_
+    Image.fromarray((np.clip(f[::-1] / 3, 0, 1) ** (1 / 2.2) * 255).round().astype('u1')).save(GD + '/isik.jpg', quality=90, subsampling=0); print('ışık KB', os.path.getsize(GD + '/isik.jpg') // 1024, 'süre', round(time.time() - T0))
