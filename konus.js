@@ -1,5 +1,5 @@
 // Konuşmalar: müşteri sipariş verir, yanından geçince esnaf seslenir, çaycı cevap verir. Ses dosyası oyun başlayınca arkadan iner; inmezse yalnız yazılar görünür.
-import { SATIR } from './satir.js?v=db4efe97'; import { EN } from './lang.js?v=db4efe97';
+import { SATIR } from './satir.js?v=2e083968'; import { EN } from './lang.js?v=2e083968';
 const DIL = EN ? 'en' : 'tr', S = SATIR[DIL], TIP = Object.keys(S.esnaf), DOST = [1, .93, 1.09, 1.03], sec = l => Math.random() * l.length | 0;
 export const LAFLAR = S.p.laf;
 // dükkân sahibinin sesi hep aynı kalır; yürüyen insanlarda numarasına göre

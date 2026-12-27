@@ -1,5 +1,5 @@
 // Çıraklar: ocaktan çay alır, kendi müşterisine yürür, geri döner. Yol, ocağa uzaklık haritasından çıkar.
-import { inside, nearest } from './dunya.js?v=db4efe97'; import { look, adimFaz } from './insan.js?v=db4efe97'; import { YIL } from './mevsim.js?v=db4efe97';
+import { inside, nearest } from './dunya.js?v=2e083968'; import { look, adimFaz } from './insan.js?v=2e083968'; import { YIL } from './mevsim.js?v=2e083968';
 const H = .4, rnd = (a, b) => a + Math.random() * (b - a), ang = a => Math.atan2(Math.sin(a), Math.cos(a));
 const KIM = [
   { ad: 'Memo', l: { w: false, skin: 0xe2a877, shirt: 0xf2ead8, sleeve: 0xf2ead8, vest: 0xe07a1f, pant: 0x2b3a5a, hair: 0x2a1c14, top: 'kisa', shoe: 0xf0f0ea, k: .9 } },
@@ -9,7 +9,7 @@ const KIM = [
   { ad: 'Hasan', l: { w: false, skin: 0xe8b98c, shirt: 0xdfeaf5, sleeve: 0xdfeaf5, vest: 0x2a5fb0, pant: 0x3a3230, hair: 0x7a4a24, top: 'kisa', shoe: 0x2a1c14, k: .95 } },
 ];
 export class Ciraklar {
-  // g: { keep, P, solid, teslim(c, k, n), dolu(c), kap(), hiz() }
+  // g: { keep, P, solid, teslim(c, k, n), dolu(c), kap(), hiz(), kalfa() uzaktaki sipariş, verir(c) siparişe bir bardak, birak(c) }
   constructor(W, g) { this.W = W; this.g = g; this.l = []; }
   // ocaktan her noktaya adım sayısı
   harita() {
@@ -27,9 +27,9 @@ export class Ciraklar {
     for (const c of this.l) {
       c.bek -= dt; c.selam -= dt; let git = 0;
       if (c.is == 'don') { if (!c.yol) { c.yol = this.yol(c.x, c.z); c.k = 0; } git = 1; if (Math.hypot(c.x - sx, c.z + sy) < 1.9 || !c.yol) { c.is = 'dol'; c.yol = null; c.bek = .5; } }
-      else if (c.is == 'dol') { c.don = Math.atan2(-this.W.d.spawn[2], this.W.d.spawn[3]); if (c.bek < 0) { if (c.cay < kap()) { c.cay++; c.bek = .4; this.g.dolu(c); } else { const f = keep.filter(k => k.ty != 'ocak' && !k.order && !k.cir && Math.hypot(k.gx - sx, k.gz + sy) < 42 && Math.hypot(k.gx - sx, k.gz + sy) > 5); const k = f[Math.random() * f.length | 0]; if (k) { const y = this.yol(k.gx, k.gz); if (y) { c.hed = k; k.cir = c; c.yol = y.reverse(); c.k = 0; c.is = 'gotur'; } else c.bek = .1; } else c.bek = 1; } } }
+      else if (c.is == 'dol') { c.don = Math.atan2(-this.W.d.spawn[2], this.W.d.spawn[3]); if (c.bek < 0) { if (c.cay < kap()) { c.cay++; c.bek = .4; this.g.dolu(c); } else { const o = this.g.kalfa(), oy = o && this.yol(o.k.gx, o.k.gz); if (oy) { c.o = o; c.hed = o.k; o.k.cir = c; c.yuk = c.cay; o.yuk = (o.yuk || 0) + c.yuk; c.yol = oy.reverse(); c.k = 0; c.is = 'gotur'; this.g.yolda(o, oy.length * H / hiz()); } else { const f = keep.filter(k => k.ty != 'ocak' && !k.order && !k.cir && Math.hypot(k.gx - sx, k.gz + sy) < 42 && Math.hypot(k.gx - sx, k.gz + sy) > 5); const k = f[Math.random() * f.length | 0]; if (k) { const y = this.yol(k.gx, k.gz); if (y) { c.hed = k; k.cir = c; c.yol = y.reverse(); c.k = 0; c.is = 'gotur'; } else c.bek = .1; } else c.bek = 1; } } } }
       else if (c.is == 'gotur') { git = 1; const k = c.hed; if (Math.hypot(c.x - k.gx, c.z - k.gz) < 1.1) { c.is = 'ver'; c.bek = .5; c.n = 0; } }
-      else if (c.is == 'ver') { c.don = Math.atan2(c.hed.x - c.x, c.hed.z - c.z); if (c.bek < 0) { if (c.cay > 0) { c.cay--; c.n++; c.bek = .28; } else { this.g.teslim(c, c.hed, c.n); c.hed.cir = null; c.hed.happy = 2; c.hed = null; c.is = 'don'; c.yol = null; } } }
+      else if (c.is == 'ver') { c.don = Math.atan2(c.hed.x - c.x, c.hed.z - c.z); if (c.bek < 0) { if (c.o) { if (c.cay > 0 && this.g.verir(c)) { c.cay--; c.n++; c.bek = .16; } else { const b = !c.n && c.cay > 0; this.g.birak(c); if (!b) { if (c.cay > 0) { /* artan çay yandaki dükkânlara */ this.g.teslim(c, c.hed, c.cay); c.cay = 0; } if (c.hed.cir == c) c.hed.cir = null; c.hed = null; c.is = 'don'; c.yol = null; } } } else if (c.cay > 0) { c.cay--; c.n++; c.bek = .28; } else { this.g.teslim(c, c.hed, c.n); if (c.hed.cir == c) c.hed.cir = null; c.hed.happy = 2; c.hed = null; c.is = 'don'; c.yol = null; } } }
       let tx = 0, tz = 0; if (git && c.yol) { const y = c.yol; while (c.k < y.length - 1 && Math.hypot(y[c.k][0] - c.x, y[c.k][1] - c.z) < 1.1) c.k++; const w = y[Math.min(y.length - 1, c.k + 1)], d = Math.hypot(w[0] - c.x, w[1] - c.z) || 1; tx = (w[0] - c.x) / d; tz = (w[1] - c.z) / d; }
       const x0 = c.x, z0 = c.z, s = 1 - Math.exp(-dt * 6); c.vx = (c.vx || 0) + (tx * hiz() - (c.vx || 0)) * s; c.vz = (c.vz || 0) + (tz * hiz() - (c.vz || 0)) * s; c.x += c.vx * dt; c.z += c.vz * dt;
       for (const o of [P, ...this.l]) if (o != c) { const dx = c.x - o.x, dz = c.z - o.z, d = Math.hypot(dx, dz); if (d < .75 && d > .001) { c.x += dx / d * (.75 - d) * .3 - dz / d * dt * .8; c.z += dz / d * (.75 - d) * .3 + dx / d * dt * .8; } }

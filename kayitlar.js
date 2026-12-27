@@ -1,5 +1,5 @@
 // Kayıtlar: otomatik kaydın yanında oyuncunun kendi aldığı 3 kayıt. Cihazda durur; Patch'te giriş yapılmışsa hesaba da gider (kayit.js yuvaEsitle)
-import { Lg, PR, kisa, LOC } from './lang.js?v=db4efe97'; import * as K from './kayit.js?v=db4efe97';
+import { Lg, PR, kisa, LOC } from './lang.js?v=2e083968'; import * as K from './kayit.js?v=2e083968';
 const $ = i => document.getElementById(i), KEY = 'bir-milyon-cay-yuva', SON = KEY + '-son';
 const ad = i => Lg('Kayıt ', 'Save ') + (i + 1), saat = t => new Date(t).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }), tarih = t => new Date(t).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + saat(t);
 export class Kayitlar {

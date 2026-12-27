@@ -1,5 +1,5 @@
 // Dil: index.html içinde seçilir (?lang=, kayıtlı tercih, cihazın dili, saat dilimi). Metinler yerinde yazılır: Lg('Türkçe', 'English')
-import * as C from './cloud-config.js?v=db4efe97';
+import * as C from './cloud-config.js?v=2e083968';
 export const PATCH = !!C.PATCH; // patch.gg sürümü (patch.sh)
 export const EN = document.documentElement.lang == 'en', Lg = (tr, en) => EN ? en : tr, LOC = EN ? 'en-US' : 'tr-TR', PR = Lg('₺', '$'), yuzde = v => EN ? v + '%' : '%' + v;
 // büyük para: 1,25 Mn / 1.25M. Aşağı yuvarlar ki alınamayan şey alınır görünmesin

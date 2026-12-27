@@ -1,5 +1,5 @@
 // Kayıt: cihaz (iki kopya), taşınabilir kod ve isteğe bağlı bulut (Google girişi)
-import { UP, KIY } from './dukkan.js?v=db4efe97'; import { FIREBASE } from './cloud-config.js?v=db4efe97'; import { PATCH } from './lang.js?v=db4efe97';
+import { UP, KIY } from './dukkan.js?v=2e083968'; import { FIREBASE } from './cloud-config.js?v=2e083968'; import { PATCH } from './lang.js?v=2e083968';
 const KEY = 'bir-milyon-cay-v1', BAK = KEY + '-yedek', UID = 'bir-milyon-cay-uid', PRE = 'CAY1.', num = (x, m = 1e15) => typeof x == 'number' && isFinite(x) && x > 0 ? Math.min(m, Math.floor(x)) : 0;
 export const bos = () => ({ cay: 0, para: 0, up: {}, sahip: [], kiy: 'klasik', cirCay: 0, olay: 0, noel: 0, yil: 0, era: 0, at: 0 });
 // dışarıdan gelen her kayıt buradan geçer: yalnız bilinen alanlar. era: son sıfırlama ya da kod yükleme anı, at: son değişiklik
@@ -20,7 +20,7 @@ export async function yuvaEsitle(l) { if (!PATCH || !bulut.user) return l; let r
 export const bulut = { var: false, user: null, hal: '', son: 0, hata: '' }; let F, auth, db;
 const kimlik = kim => u => { bulut.user = u; let yeni = false; if (u) try { const o = localStorage.getItem(UID); yeni = !!o && o != u.uid; localStorage.setItem(UID, u.uid); } catch (e) { } kim(u, yeni); };
 async function patchBasla(kim) { if (!window.patch) return; const al = p => { if (bulut.var && (p?.id || '') == (bulut.user?.uid || '')) return; bulut.var = true; kimlik(kim)(p ? { uid: p.id, displayName: p.name, email: p.handle ? '@' + p.handle : p.name } : null); }; al(await patch.getPlayer()); patch.addEventListener('playerchange', () => al(patch.player)); }
-export async function basla(kim) { if (PATCH) return patchBasla(kim); if (!FIREBASE) return; F = await import('./firebase.min.js?v=db4efe97'); const { emu, ...cfg } = FIREBASE, app = F.initializeApp(cfg); auth = F.getAuth(app); db = F.getFirestore(app); if (emu) { F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); F.connectFirestoreEmulator(db, '127.0.0.1', 8080); bulut.dene = t => F.signInWithCredential(auth, F.GoogleAuthProvider.credential(t)); } bulut.var = true; F.onAuthStateChanged(auth, kimlik(kim)); }
+export async function basla(kim) { if (PATCH) return patchBasla(kim); if (!FIREBASE) return; F = await import('./firebase.min.js?v=2e083968'); const { emu, ...cfg } = FIREBASE, app = F.initializeApp(cfg); auth = F.getAuth(app); db = F.getFirestore(app); if (emu) { F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); F.connectFirestoreEmulator(db, '127.0.0.1', 8080); bulut.dene = t => F.signInWithCredential(auth, F.GoogleAuthProvider.credential(t)); } bulut.var = true; F.onAuthStateChanged(auth, kimlik(kim)); }
 export const gir = () => PATCH ? patch.signIn({ reason: 'save_progress' }) : F.signInWithPopup(auth, new F.GoogleAuthProvider()); // tıklama içinden, beklemeden çağrılmalı
 export const cik = () => F.signOut(auth);
 async function patchEsitle(ben) { let g = null; await patch.saves.update('kayit', q => { const o = coz(q?.d); g = o && ileri(o, ben) ? o : null; return !o || ileri(ben, o) ? { v: 1, d: kodla(ben) } : undefined; }); return g; }

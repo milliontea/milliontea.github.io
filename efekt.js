@@ -1,5 +1,5 @@
 // Efektler: parçacıklar (kıvılcım, konfeti, havai fişek), altın ışık sütunu, kar ve yılbaşı ışıkları
-import * as T from './three.min.js?v=db4efe97';
+import * as T from './three.min.js?v=2e083968';
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), N = 700, PS = 'uniform float px;';
 const at = (g, n, a, s, dyn) => { const q = new T.BufferAttribute(a, s); if (dyn) q.setUsage(T.DynamicDrawUsage); g.setAttribute(n, q); return q; };
 const mat = (u, v, f, bl) => new T.ShaderMaterial({ uniforms: u, vertexShader: v, fragmentShader: f, transparent: true, depthWrite: false, ...(bl ? { blending: bl } : {}) });

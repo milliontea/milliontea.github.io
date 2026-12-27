@@ -1,5 +1,5 @@
 // "Arkadaşınla oyna" penceresi: oda aç, koda gir, paylaş
-import { Lg, PR, kisa, PATCH } from './lang.js?v=db4efe97'; import { kodTemiz, adTemiz, RENKLER, LAFLAR, EN_COK } from './oda.js?v=db4efe97';
+import { Lg, PR, kisa, PATCH } from './lang.js?v=2e083968'; import { kodTemiz, adTemiz, RENKLER, LAFLAR, EN_COK } from './oda.js?v=2e083968';
 const $ = i => document.getElementById(i), AD = 'bir-milyon-cay-ad', TOUCH = matchMedia('(pointer:coarse)').matches;
 const adres = k => { const u = new URL(location.href); k ? u.searchParams.set('oda', k) : u.searchParams.delete('oda'); return u; };
 let dv = ''; // Patch'te davet adresle değil getLaunch ile gelir; sayfa yenilenince içinde olunan oda da böyle döner

@@ -1,5 +1,5 @@
 // Birlikte oynamanın patch.gg hâli: Firebase yerine Patch odası. Düğümün x dışındaki her şeyi oyuncunun koltuğunda (setMyData, en çok 2 KB) durur, konum hızlı yoldan (stream) gider.
-import { Oda, EN_COK, rasgele } from './oda.js?v=db4efe97';
+import { Oda, EN_COK, rasgele } from './oda.js?v=2e083968';
 const yz = new TextEncoder(), oy = new TextDecoder();
 export class OdaPatch extends Oda {
   constructor(g) { super(g); this.var = !!window.patch; this.xs = new Map(); }

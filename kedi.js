@@ -1,6 +1,6 @@
 // Tekir: çaycının peşinden gelen kedi. Arada yerde bahşiş bulur.
-import { Lg, PR, kisa } from './lang.js?v=db4efe97';
-import * as T from './three.min.js?v=db4efe97'; import { RENK } from './efekt.js?v=db4efe97';
+import { Lg, PR, kisa } from './lang.js?v=2e083968';
+import * as T from './three.min.js?v=2e083968'; import { RENK } from './efekt.js?v=2e083968';
 const M = new T.Matrix4(), A = new T.Matrix4(), B = new T.Matrix4(), S = new T.Vector3(), BOY = 1.3, ang = a => Math.atan2(Math.sin(a), Math.cos(a));
 export class Kedi {
   // g: { P, W, crowd, ef, snd, solid, float, fmt, kazan, birim(), sure() (0: yok), kat() }

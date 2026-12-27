@@ -1,6 +1,6 @@
 // Birlikte oynama. Herkes yalnız kendi düğümünü yazar (oda/KOD/o/<kişi>), oda sahibi yoktur: kim çıkarsa düğümü silinir, kalanlar devam eder.
 // Düğüm: m künye, x konum, s açtığı siparişler, v siparişlere verdiği bardaklar, b büyük sipariş, g ona katkısı, l söylediği laf. Gelen hiçbir değere güvenilmez.
-import * as C from './cloud-config.js?v=db4efe97'; import { Lg, PATCH } from './lang.js?v=db4efe97'; import { look, adimFaz } from './insan.js?v=db4efe97'; import { KIY, UP } from './dukkan.js?v=db4efe97'; import { kasaMi } from './kasa.js?v=db4efe97'; import { LAFLAR } from './konus.js?v=db4efe97';
+import * as C from './cloud-config.js?v=2e083968'; import { Lg, PATCH } from './lang.js?v=2e083968'; import { look, adimFaz } from './insan.js?v=2e083968'; import { KIY, UP } from './dukkan.js?v=2e083968'; import { kasaMi } from './kasa.js?v=2e083968'; import { LAFLAR } from './konus.js?v=2e083968';
 export const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', RENKLER = ['#ffc94d', '#6fe0d2', '#ff9dba', '#b7e27a'], EN_COK = 4;
 export { LAFLAR };
 export const kodTemiz = s => { const k = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return k.length == 6 && (PATCH || [...k].every(c => ABC.includes(c))) ? k : ''; };
@@ -18,7 +18,7 @@ export class Oda {
   don() { this.g.kasa.yenile(); this.hepsi(); } // düğümüm silinmişti, geri geldim
   // ---- bağlantı: Patch sürümü (oda-patch.js) yalnız bu parçaları değiştirir
   async baglan(kod) {
-    if (!F) { F = await import('./oda.min.js?v=db4efe97'); const { emu, ...cfg } = C.FIREBASE; db = F.getDatabase(F.initializeApp({ ...cfg, databaseURL: C.ODA }, 'oda')); if (emu) F.connectDatabaseEmulator(db, '127.0.0.1', 9000); } else F.goOnline(db);
+    if (!F) { F = await import('./oda.min.js?v=2e083968'); const { emu, ...cfg } = C.FIREBASE; db = F.getDatabase(F.initializeApp({ ...cfg, databaseURL: C.ODA }, 'oda')); if (emu) F.connectDatabaseEmulator(db, '127.0.0.1', 9000); } else F.goOnline(db);
     this.kod = kod || rasgele(6, ABC); this.kok = F.ref(db, `oda/${this.kod}/o`); const v = (await sure(F.get(this.kok), 12000)).val() || {}; this.pid = rasgele(8, 'abcdefghijkmnpqrstuvwxyz23456789'); this.ben = F.ref(db, `oda/${this.kod}/o/${this.pid}`); return v;
   }
   izle() { return [F.onValue(F.ref(db, '.info/serverTimeOffset'), q => { this.fark = q.val() || 0; }), F.onValue(F.ref(db, '.info/connected'), q => { const b = !!q.val(); if (b && this.kopuk) this.don(); this.kopuk = !b; this.g.degisti(); }), F.onValue(this.kok, q => { try { this.esle(q.val() || {}); } catch (e) { console.error(e); } }, e => console.warn('oda', e.code || e.message))]; }
