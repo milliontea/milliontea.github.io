@@ -3,22 +3,22 @@ import * as T from './three.min.js'; import { inside, nearest, hit } from './dun
 const $ = i => document.getElementById(i), rnd = (a, b) => a + Math.random() * (b - a), M = new T.Matrix4(), Q = new T.Vector3();
 // ad, süre, açıklama, renk
 export const EV = {
-  iki: ['İki kat para', 30, 'Sattığın her çay iki katını kazandırıyor', '#ffc94d'],
-  ruzgar: ['Rüzgâr gibi', 25, 'Çok daha hızlısın ve çay dökülmüyor', '#6fd0ff'],
-  akin: ['Çay saati', 35, 'Bütün çarşı aynı anda çay istiyor', '#ff7a4d'],
+  iki: ['İki kat para', 45, 'Tepsin doldu, her çay iki katını kazandırıyor', '#ffc94d'],
+  ruzgar: ['Rüzgâr gibi', 35, 'Tepsin doldu, çok hızlısın ve çay dökülmüyor', '#6fd0ff'],
+  akin: ['Çay saati', 45, 'Tepsin doldu, bütün mahalle aynı anda çay istiyor', '#ff7a4d'],
   yagmur: ['Bahşiş yağmuru', 20, 'Paraların üstünden geç, hepsini topla', '#ffc94d'],
-  siparis: ['Büyük sipariş', 60, '', '#ff9d5c'],
-  yil: ['Yılbaşı telaşı', 60, '', '#ff5a5a'],
+  siparis: ['Büyük sipariş', 80, '', '#ff9d5c'],
+  yil: ['Yılbaşı telaşı', 80, '', '#ff5a5a'],
 };
 export class Olaylar {
-  // g: { st, P, W, crowd, snd, ef, float, fmt, kazan(₺), birim(), kap(), yaw() }
+  // g: { st, P, W, crowd, snd, ef, float, fmt, kazan(₺), birim(), kap(), yaw(), doldur() }
   constructor(g) { this.g = g; this.sifir(); this.yT = 2; this.sayac = 0; }
   sifir() { this.ev = null; this.alt = null; this.para = []; this.altT = 24; this.buyT = 115; this.gec = 0; this.goster(); $('duyuru').hidden = true; }
   is(k) { return !!this.ev && this.ev.k == k; }
   get kat() { return this.is('iki') ? 2 : 1; } get hiz() { return this.is('ruzgar') ? 1.35 : 1; } get saglam() { return this.is('ruzgar'); }
   duyur(ad, not, renk = '#ffc94d') { const d = $('duyuru'); d.style.setProperty('--c', renk); d.firstElementChild.textContent = ad; d.lastElementChild.textContent = not || ''; d.hidden = true; void d.offsetWidth; d.hidden = false; clearTimeout(this.dT); this.dT = setTimeout(() => d.hidden = true, 3400); }
   basla(k) {
-    const g = this.g, [ad, d, not, renk] = EV[k], hedef = k == 'siparis' || k == 'yil', n = Math.round(g.kap() * 1.3); this.ev = { k, ad, d, t: 0, renk, n: hedef ? n : 0, g: 0, top: 0, dus: 0, odul: Math.round(g.birim() * 8 / 10) * 10 }; this.alt = null; this.son = k; this.v = 0; this.vT = 0;
+    const g = this.g, [ad, d, not, renk] = EV[k], hedef = k == 'siparis' || k == 'yil', n = Math.round(g.kap() * 1.3); this.ev = { k, ad, d, t: 0, renk, n: hedef ? n : 0, g: 0, top: 0, dus: 0, odul: Math.round(g.birim() * 8 / 10) * 10 }; this.alt = null; this.son = k; this.v = 0; this.vT = 0; if (k != 'yagmur') g.doldur();
     this.duyur(ad, hedef ? (k == 'yil' ? `Saat on ikiyi vurmadan ${n} çay dağıt: ₺${g.fmt(this.ev.odul)}` : `${d} saniyede ${n} çay dağıt: ₺${g.fmt(this.ev.odul)}`) : not, renk); k == 'yil' ? g.snd.can() : g.snd.olay(); g.ef.konfeti(g.P.x, 1.6, g.P.z, 46); this.goster();
   }
   bitir(sus) {
@@ -29,7 +29,7 @@ export class Olaylar {
   cay() { const e = this.ev, g = this.g; if (!e || !e.n) return; e.g++; if (e.g >= e.n) { g.kazan(e.odul); this.duyur(`+₺${g.fmt(e.odul)}`, e.k == 'yil' ? 'Yetiştin, mutlu yıllar!' : 'Büyük sipariş tamam!', e.renk); g.snd.zafer(); g.ef.konfeti(g.P.x, 1.6, g.P.z, 90); if (e.k == 'yil') this.fisekler(7); e.k = 'tamam'; this.bitir(true); this.buyT = rnd(150, 230); } this.goster(); }
   // açık, düz görüş hattında bir nokta: oyuncu ışık sütununu görsün
   yer(a, b, gor) { const { P, W } = this.g, d = W.d; for (let i = 0; i < 90; i++) { const q = rnd(0, 6.283), r = rnd(a, b), x = P.x + Math.sin(q) * r, z = P.z + Math.cos(q) * r; if (!inside(d.walk, x, z)) continue; const n = nearest(d.walk, x, z); if (Math.hypot(n[0] - x, n[1] - z) < .9 || d.obs.some(([u, v, k]) => Math.hypot(u - x, v + z) < k + .8)) continue; if ((gor && i < 70) && hit(d.S, P.x, P.z, x, z) < 1) continue; return { x, z }; } return null; }
-  cik() { const y = this.yer(8, 19, true); if (!y) { this.altT = 4; return; } this.alt = { ...y, t: 0, d: 24 }; this.g.snd.pirilti(); if (!this.g.st.olay) this.duyur(YIL ? 'Sokakta bir hediye var!' : 'Altın bardak çıktı!', 'Kaybolmadan yetiş, içinden ne çıkacağı belli olmaz'); }
+  cik() { const y = this.yer(8, 19, true); if (!y) { this.altT = 4; return; } this.alt = { ...y, t: 0, d: 34 }; this.g.snd.pirilti(); if (!this.g.st.olay) this.duyur(YIL ? 'Sokakta bir hediye var!' : 'Altın bardak çıktı!', 'Kaybolmadan yetiş, içinden ne çıkacağı belli olmaz'); }
   kap() {
     const g = this.g, a = this.alt; this.alt = null; g.st.olay = (g.st.olay | 0) + 1; g.ef.parla(a.x, 1, a.z, 40, RENK.altin, 4, .2); const c = ['iki', 'iki', 'iki', 'ruzgar', 'ruzgar', 'akin', 'akin', 'yagmur', 'yagmur', 'kasa'].filter(k => k != this.son && (g.st.olay > 1 || k == 'iki')); const k = c[Math.random() * c.length | 0];
     if (k == 'kasa') { this.son = k; const m = Math.round(g.birim() * 3 / 10) * 10; g.kazan(m); this.duyur(`+₺${g.fmt(m)}`, 'Esnaf aralarında bahşiş toplamış'); g.snd.zafer(); g.ef.konfeti(g.P.x, 1.6, g.P.z, 60); this.altT = rnd(35, 55); } else this.basla(k);
