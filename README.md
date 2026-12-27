@@ -1,92 +1,19 @@
-# ☕ Bir Milyon Çay
+# Bir Milyon Çay: kaynak ve geliştirme notları
 
-**Çarşıda herkes çay bekliyor. Tepsiyi kap, dökmeden yetiştir.**
+**Oyna:** https://milliontea.github.io
 
-### 👉 [Hemen oyna: billionplates.github.io/bir-milyon-cay](https://billionplates.github.io/bir-milyon-cay/)
+- `harita/indir.py` gerçek binaları ve sokakları indirir (Overture Maps, © OpenStreetMap katkıcıları, ODbL), `harita/plan.py` oyun planını çıkarır.
+- `blender/insan.py` insan modelleri ve iskelet (`resim` ile önizleme), `blender/kaplama.py` kaplamalar, `blender/esya.py` eşya, `blender/carsi.py bak 2560 40` çarşıyı kurar ve ışığı pişirir (yaklaşık 5 dk, `PYTHONHASHSEED=0` ile). `temizle` yalnız ışık süzgecini yeniler.
+- `game/yenilik.js` sürüm notları: her güncellemede başa yeni madde ekle. `game/panel.js` ayarlar ve yenilikler panosu.
+- `game/kedi.js` Tekir (peşinden gelen kedi). Yeni yükseltme `game/dukkan.js` içindeki `UP` listesine eklenir; eski seviyelerin fiyatı ve kazancı değişmez. Deneme: `test/yukselt.js`.
+- `game/nokta.js` çay noktaları (semaver) ve yürüme uzaklığı: siparişler oyuncunun yakınından gelir. Deneme: `test/nokta.js`.
+- `game/olay.js` çarşı olayları (altın bardak / hediye, büyük sipariş, yılbaşı saati), `game/efekt.js` parçacık, kar ve ışıklar, `game/mevsim.js` yılbaşı tarihleri (20 Aralık - 7 Ocak; denemede `window.TARIH`). Modeller: `blender/olay.py`.
+- Denemeler: `test/kural.js` olay kuralları, `test/yilbasi.js` görünüş, `test/yuk.js` çizim yükü.
+- `game/` oyunun kendisi (Three.js, derleme yok): `npx serve game`. `shot.js` ekran testi.
+- `game/kayit.js` kayıt (cihaz, kod, bulut), `game/hesap.js` Ayarlar'daki Kayıt bölümü, `game/cloud-config.js` Firebase web ayarı (`null` ise bulut kapalı). Deneme: `test/bulut.js`.
 
-Ücretsiz, reklamsız, indirmeden. Telefonda ve bilgisayarda tarayıcıdan açılır.
+## Yayın
+Commit sonrası `./deploy.sh`: `game/` klasörünü sürüm damgasıyla `milliontea.github.io` deposunun `main` dalına yollar, site oradan açılır; kaynak kod `kaynak` dalındadır. Yeni sürümde `game/yenilik.js` ile birlikte `tanitim/README.md` güncelleme listesi de yazılır.
 
-[![Çırakları ve Tekir ile çarşıda bir çaycı](tanitim/kapak.jpg)](https://billionplates.github.io/bir-milyon-cay/)
-
-*A free 3D browser game about delivering one million glasses of tea in an Istanbul bazaar. Balance your hanging tray, hire apprentices, chase surprise events. The game is in Turkish.*
-
-## Nasıl oynanır?
-
-1. **Doldur.** Ocaktan ya da en yakın semaverden tepsiye çay al.
-2. **Yetiştir.** Çay isteyen dükkâna git, bardakları bırak, parayı kap.
-3. **Dökme.** Koşarken sert dönersen tepsi sallanır, çay dökülür.
-
-| | Bilgisayar | Telefon |
-|---|---|---|
-| Yürü | `W` `A` `S` `D` | Solda parmağını sürükle |
-| Koş | `Shift` | Parmağını halkanın dışına taşır |
-| Etrafa bak | Fareyi oynat | Sağda parmağını sürükle |
-| Yükseltmeler | `E` | Üstteki para düğmesi |
-
-## Neler var?
-
-- **Gerçek harita.** Çarşının sokakları ve binaları Eminönü'nün gerçek haritasından çıkarıldı.
-- **Sürpriz olaylar.** İki kat para, rüzgâr gibi koşu, çay saati, bahşiş yağmuru, büyük sipariş.
-- **Çıraklar.** Memo, Zeynep, Cemil, Elif ve Hasan kendi müşterisine çay taşır.
-- **Tekir.** Peşinden gelen kedi yerde bahşiş bulur.
-- **Yılbaşı.** 20 Aralık ile 7 Ocak arasında çarşıya kar yağar.
-- **Kaldığın yerden devam.** Oyun kendiliğinden kaydeder. Google ile girersen kaydın her cihazda seninle gelir.
-
-## Güncellemeler
-
-### 1.0 · 27 Aralık 2026: Kaydın seninle
-- Google ile gir, kaldığın yerden telefonda da bilgisayarda da devam et
-- Giriş yapmadan taşımak için Ayarlar’da kayıt kodu var
-
-### 0.9.1 · 27 Aralık 2026: Hata düzeltmeleri
-- Çeşitli hatalar düzeltildi
-
-### 0.9 · 27 Aralık 2026: Çay noktaları
-- Çarşının içine 8 semaver kondu: tepsiyi en yakınında doldur, ta ocağa dönme
-- Siparişler artık senin etrafından geliyor
-- Tepsin yetmezse müşteri kalanını bekliyor, içtiği çayın parasını da veriyor
-- Olaylar daha uzun sürüyor, çoğu başlarken tepsini de dolduruyor
-
-### 0.8 · 27 Aralık 2026: Çarşı olayları ve yılbaşı
-- Sokakta parlayan sürprizi kap: iki kat para, rüzgâr gibi koşu, çay saati, bahşiş yağmuru
-- Arada büyük sipariş gelir, süresinde yetiştirene büyük ödül
-- Çarşıya kar yağdı: çam ağacı, ışıklar, kardan adamlar, yılbaşı şapkaları
-- Yılbaşı kıyafeti 7 Ocak’a kadar dükkânda
-- 31 Aralık gece yarısı havai fişek, yeni yılda hediye
-
-### 0.7 · 27 Aralık 2026: Serbest fare
-- Bilgisayarda kamera artık tıklamadan, fareyi oynatınca dönüyor
-- E yükseltmeleri, Esc ayarları açar; imleç o sırada geri gelir
-
-### 0.6 · 27 Aralık 2026: Menü ve ayarlar
-- Oyun artık bir ana menüyle açılıyor
-- Ses, kamera, görüntü ve kontrol ayarları geldi
-- Oyunu dişli düğmesinden ya da Esc ile durdurabilirsin
-- Her güncellemede neyin değiştiğini burada göreceksin
-
-### 0.5 · 27 Aralık 2026: Yeni insanlar
-- Çarşıdaki herkes baştan yapıldı: gerçek yüzler, parmaklı eller, kıyafetler
-- Yürüyüş ve koşu yenilendi
-- Kimi telefona bakıyor, kimi ellerini arkada bağlıyor
-
-### 0.4 · 27 Aralık 2026: Çıraklar
-- Memo, Zeynep ve Cemil senin için çay taşıyor
-- Çırak eğitimiyle daha çok bardak, daha hızlı servis
-
-### 0.3 · 27 Aralık 2026: Yükseltmeler
-- Tepsi, dem, ayakkabı, bilek ve güler yüz
-- Beş farklı usta kıyafeti
-
-### 0.2 · 27 Aralık 2026: Sakin tepsi
-- Yürürken çay artık dökülmüyor
-- Koşarken sert dönersen dökülür
-
-### 0.1 · 26 Aralık 2026: Çarşı açıldı
-- Gerçek Eminönü sokaklarında askılı tepsiyle çay servisi
-
-## Diğer oyunumuz
-
-🍽️ [Bir Milyar Tabak](https://billionplates.github.io)
-
----
-Bütün model, doku ve sesler bu depodaki kodla üretildi. Harita verisi: © OpenStreetMap katkıcıları (ODbL), Overture Maps. Teknik notlar: [GELISTIRME.md](GELISTIRME.md)
+## Bulut kaydı
+Bir Milyar Tabak ile aynı Firebase projesini kullanır. `firestore.rules` iki oyunun kuralını birlikte içerir, konsola bu dosyanın tamamı yapıştırılır.
