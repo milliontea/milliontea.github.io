@@ -26,6 +26,6 @@ class Konusma:
         return [q for q in g[1:] if q < BAS], g[-1] == SON
     # parçalar -> dalga (yavaş, o yüzden aynı kişinin cümleleri topluca çözülür; bir parça 40 ms)
     def coz(s, l, k):
-        _, ptok, xv, pf = s.ses(k); st = np.array([[q for p in l for q in p]], np.int64); w = s.dec.run(None, {'speech_tokens': np.concatenate((ptok, st), 1), 'speaker_embeddings': xv, 'speaker_features': pf})[0].squeeze(); o, i = [], 0; b = len(w) / st.shape[1]
+        _, ptok, xv, pf = s.ses(k); n = min(ptok.shape[1], 90); ptok, pf = ptok[:, :n], pf[:, :n * 2]; st = np.array([[q for p in l for q in p]], np.int64); w = s.dec.run(None, {'speech_tokens': np.concatenate((ptok, st), 1), 'speaker_embeddings': xv, 'speaker_features': pf})[0].squeeze(); o, i = [], 0; b = len(w) / st.shape[1]
         for p in l: o.append(w[int(i * b):int((i + len(p)) * b)]); i += len(p)
         return o
