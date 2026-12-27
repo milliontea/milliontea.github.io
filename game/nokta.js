@@ -19,6 +19,8 @@ export class Noktalar {
   // yürüyerek en yakın çay noktası
   yakin(x, z) { const k = this.kare(x, z); return k < 0 || this.sahip[k] < 0 ? this.l[0] : this.l[this.sahip[k]]; }
   uzak(x, z) { const k = this.kare(x, z); return k < 0 || this.uz[k] < 0 ? 0 : this.uz[k] * H * .8; }
-  ustunde(x, z) { return this.l.some(n => Math.hypot(n.x - x, n.z - z) < n.r); }
+  ustunde(x, z, ek = 0) { return this.l.some(n => Math.hypot(n.x - x, n.z - z) < n.r + ek); }
+  // u uzaklık haritasında hedefe doğru birkaç kare ilerisi: birim yön
+  yonu(u, p, h) { let k = this.kare(p.x, p.z), tx = h.x, tz = h.z; if (k >= 0 && u[k] > 3) { for (let i = 0; i < 4; i++) { let b = k, en = u[k]; for (const y of [G + 1, G - 1, -G + 1, -G - 1, 1, -1, G, -G]) if (this.ac[k + y] == 1 && u[k + y] >= 0 && u[k + y] < en) { en = u[k + y]; b = k + y; } k = b; } tx = (Math.floor(k / G) - O) * H; tz = (k % G - O) * H; } const l = Math.hypot(tx - p.x, tz - p.z) || 1; return { x: (tx - p.x) / l, z: (tz - p.z) / l }; }
   buhar(P, dt) { for (const n of this.l) if (n.a !== undefined && Math.hypot(n.x - P.x, n.z - P.z) < 18 && Math.random() < dt * 9) this.ef.ekle(n.x, 1.75, n.z, { vx: Math.random() * .2 - .1, vy: .55, vz: Math.random() * .2 - .1, c: [1, .98, .94], b: .2 + Math.random() * .12, d: 1.3, w: .5 }); }
 }

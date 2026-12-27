@@ -22,14 +22,14 @@
 | Koş | `Shift` | Parmağını halkanın dışına taşır |
 | Etrafa bak | Fareyi oynat | Sağda parmağını sürükle |
 | Yükseltmeler | `E` | Üstteki para düğmesi |
-| Otomatik servis | `Q` | Otomatik düğmesi |
+| Müdüre devret | `Q` | Müdür düğmesi |
 
 ## Neler var?
 
 - **Gerçek harita.** Çarşının sokakları ve binaları Eminönü'nün gerçek haritasından çıkarıldı.
 - **Sürpriz olaylar.** İki kat para, rüzgâr gibi koşu, çay saati, bahşiş yağmuru, büyük sipariş.
 - **Demlik servisi.** Bardağın yanında demlik de bırak, tek bardak 32 çaya kadar sayılsın.
-- **Otomatik servis.** Yorulunca düğmeye bas, çaycı kendi kendine doldurup dağıtsın.
+- **Ekip.** Ocakçı, tepsi çırağı, tahsildar, kalfa ve müdür: işe aldığın herkes senden bir işi devralır.
 - **Şubeler.** Karaköy'den Rize'ye 9 şube aç, sen yokken bile satsınlar.
 - **Çıraklar.** Memo, Zeynep, Cemil, Elif ve Hasan kendi müşterisine çay taşır.
 - **Tekir.** Peşinden gelen kedi yerde bahşiş bulur.
@@ -40,6 +40,12 @@
 - **Kaldığın yerden devam.** Oyun kendiliğinden kaydeder. Google ile girersen kaydın her cihazda seninle gelir.
 
 ## Güncellemeler
+
+### 1.6 · 27 Aralık 2026: Ekibini kur
+- Ocakçı tepsini anında dolduruyor, tepsi çırağı peşinden dolu tepsi getiriyor.
+- Tahsildar paraları ve sürprizleri topluyor, kalfa uzaktaki siparişlere çırak yolluyor.
+- Otomatik düğmesinin yerini müdür aldı. İşe alınca çarşıyı ona bırakabiliyorsun.
+- Önemli yükseltmeler ucuzladı, bir milyona ulaşmak kolaylaştı.
 
 ### 1.5 · 27 Aralık 2026: Bir milyona koş
 - Demlik servisi geldi: tek bardak 32 çaya kadar sayılıyor.
