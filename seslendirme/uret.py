@@ -33,7 +33,7 @@ if __name__ == '__main__':
             t0 = time.time(); grup, l = l[:10], l[10:]; P = []
             for ad, _, s in grup:
                 for tk in range(3):
-                    p = K.parca(unicodedata.normalize('NFKD', kucuk(s)), DIL, k, duygu=d, tohum=kac.get(ad, 0) * 97 + tk * 1009 + sum(map(ord, ad)), en=int(30 + len(s) * 2.6))
+                    p = K.parca(unicodedata.normalize('NFKD', kucuk(s)), DIL, k, duygu=d, tohum=int(os.environ.get('TOHUM', 0)) + kac.get(ad, 0) * 97 + tk * 1009 + sum(map(ord, ad)), en=int(30 + len(s) * 2.6))
                     if p[1] and len(p[0]) > 8: break
                 P.append(p)
             for (ad, _, s), (_, ok), x in zip(grup, P, K.coz([p[0] for p in P], k)):
@@ -42,6 +42,6 @@ if __name__ == '__main__':
                     z = resample_poly(np.concatenate((np.zeros(4800, np.float32), x, np.zeros(4800, np.float32))), 2, 3).astype(np.float32); g, _ = W.transcribe(z, language=DIL, beam_size=2, without_timestamps=True); g = ' '.join(q.text.strip() for q in g)
                     p = difflib.SequenceMatcher(None, sade(s), sade(g)).ratio() - (0 if ok else .3) - max(0, sn - 1 - len(s) * .085) * .4
                 if ad not in en or p > en[ad][0]: en[ad] = (p, x, g)
-                if en[ad][0] < .84 and kac[ad] < 4: l.append((ad, v, s)); continue
+                if en[ad][0] < .84 and kac[ad] < 6: l.append((ad, v, s)); continue
                 p, x, g = en[ad]; sf.write(f'{OUT}/{DIL}/{ad}.wav', x, SR); json.dump([round(p, 2), s, g], open(f'{OUT}/{DIL}/{ad}.json', 'w'), ensure_ascii=False); print(ad, round(p, 2), s, '|', g, f'{len(x) / SR:.1f} sn', kac[ad], flush=True)
             print(f'-- {v} {len(grup)} cümle {time.time() - t0:.0f} s', flush=True)
