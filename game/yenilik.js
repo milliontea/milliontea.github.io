@@ -1,0 +1,9 @@
+// Yenilikler: en yenisi başta. Oyuncu yeni sürümde ilk girdiğinde kendiliğinden görür. Her güncellemede buraya madde ekle.
+export const YENI = [
+  { v: '0.6', d: '27 Aralık 2026', t: 'Menü ve ayarlar', l: ['Oyun artık bir ana menüyle açılıyor', 'Ses, kamera, görüntü ve kontrol ayarları geldi', 'Oyunu dişli düğmesinden ya da Esc ile durdurabilirsin', 'Her güncellemede neyin değiştiğini burada göreceksin'] },
+  { v: '0.5', d: '27 Aralık 2026', t: 'Yeni insanlar', l: ['Çarşıdaki herkes baştan yapıldı: gerçek yüzler, parmaklı eller, kıyafetler', 'Yürüyüş ve koşu yenilendi', 'Kimi telefona bakıyor, kimi ellerini arkada bağlıyor'] },
+  { v: '0.4', d: '27 Aralık 2026', t: 'Çıraklar', l: ['Memo, Zeynep ve Cemil senin için çay taşıyor', 'Çırak eğitimiyle daha çok bardak, daha hızlı servis'] },
+  { v: '0.3', d: '27 Aralık 2026', t: 'Yükseltmeler', l: ['Tepsi, dem, ayakkabı, bilek ve güler yüz', 'Beş farklı usta kıyafeti'] },
+  { v: '0.2', d: '27 Aralık 2026', t: 'Sakin tepsi', l: ['Yürürken çay artık dökülmüyor', 'Koşarken sert dönersen dökülür'] },
+  { v: '0.1', d: '26 Aralık 2026', t: 'Çarşı açıldı', l: ['Gerçek Eminönü sokaklarında askılı tepsiyle çay servisi'] },
+];
