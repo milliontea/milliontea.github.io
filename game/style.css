@@ -25,3 +25,5 @@ button{font:800 25px/1 "Baloo 2",sans-serif;color:var(--ink);background:var(--al
 .kiy{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.kiy button{display:grid;justify-items:center;gap:3px;margin:0;padding:12px 4px 7px;font-size:17px;border-radius:16px;box-shadow:none;background:#f3e4c6}.kiy i{width:44px;height:56px;border-radius:14px 14px 8px 8px}.kiy small{font-size:15px;font-weight:700}.kiy [aria-pressed=true]{background:var(--al)}#dukkan button:focus-visible{outline-color:var(--koyu)}
 @media(orientation:portrait){#dukkan{inset:auto 0 0;width:auto;height:60%;border-radius:22px 22px 0 0;overflow:hidden;animation-name:gel2}#dukkan header{padding-top:12px}@keyframes gel2{from{transform:translateY(50px);opacity:0}}}
 @media(prefers-reduced-motion:reduce){#dukkan,#para::after{animation:none!important}}
+.sol span{left:auto;right:30px}#dl>h2:first-child{margin-top:14px}
+.kucuk{font-size:18px}.az{font-size:18px}#dl>p{margin:-4px 0 4px}
