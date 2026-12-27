@@ -1,0 +1,18 @@
+Carry one million glasses of tea through a bazaar built on the real street plan of Eminönü, Istanbul. Your tray hangs from your hand and swings with every step: walk and it stays calm, sprint around a corner and you spill.
+
+**What you do**
+- Fill your tray, follow the orders and serve before the tea goes cold
+- Grab glowing surprises: double money, wind speed, tea time, raining tips
+- Take on big orders against the clock
+- Hire Memo, Zeynep and Cemil, upgrade your tray, shoes and brew, and adopt a cat
+
+**Play with friends**
+Open a room and send the link. 2 to 4 players serve the same bazaar: orders are shared, and whoever serves the glass gets paid.
+
+**Controls**
+- Computer: WASD to walk, Shift to run, mouse to look, E for upgrades, Esc to pause, 1 to 4 to call out to friends
+- Phone: drag on one side to walk, past the ring to run, and on the other side to look
+
+Sign in to keep your save on every device. Playable in English and Turkish (Türkçe: Bir Milyon Çay).
+
+Map data © OpenStreetMap contributors, Overture Maps.

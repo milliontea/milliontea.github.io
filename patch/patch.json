@@ -1,0 +1,6 @@
+{
+  "project": "billiongames/one-million-teas",
+  "version": "1.2.0",
+  "channel": "public",
+  "files": "dist"
+}

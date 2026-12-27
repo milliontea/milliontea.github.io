@@ -18,5 +18,8 @@
 ## Yayın
 Commit sonrası `./deploy.sh`: `game/` klasörünü sürüm damgasıyla `milliontea.github.io` deposunun `main` dalına yollar, site oradan açılır; kaynak kod `kaynak` dalındadır. Yeni sürümde `game/yenilik.js` ile birlikte `tanitim/README.md` güncelleme listesi de yazılır.
 
+## Patch yayını
+https://patch.gg/play/billiongames/one-million-teas (hesap: billiongames, kaynak kapalı). Güncelleme: boş bir klasöre `patch/patch.json` kopyalanıp `version` artırılır, `./patch.sh <klasör>/dist` ile kurulur, `pch dev` ve `test/patch.js` ile denenir, sonra klasörde `pch publish . --changelog "..."`. Tanıtım yazısı `patch/aciklama.md`. Yayınlanan sürüm silinemez.
+
 ## Bulut kaydı
 Bir Milyar Tabak ile aynı Firebase projesini kullanır. `firestore.rules` iki oyunun kuralını birlikte içerir, konsola bu dosyanın tamamı yapıştırılır.
