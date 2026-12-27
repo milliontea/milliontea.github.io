@@ -1,5 +1,5 @@
 // Kayıt: cihaz (iki kopya), taşınabilir kod ve isteğe bağlı bulut (Google girişi)
-import { UP, KIY } from './dukkan.js?v=12399904'; import { FIREBASE } from './cloud-config.js?v=12399904';
+import { UP, KIY } from './dukkan.js?v=1d534784'; import { FIREBASE } from './cloud-config.js?v=1d534784';
 const KEY = 'bir-milyon-cay-v1', BAK = KEY + '-yedek', UID = 'bir-milyon-cay-uid', PRE = 'CAY1.', num = (x, m = 1e15) => typeof x == 'number' && isFinite(x) && x > 0 ? Math.min(m, Math.floor(x)) : 0;
 export const bos = () => ({ cay: 0, para: 0, up: {}, sahip: [], kiy: 'klasik', cirCay: 0, olay: 0, noel: 0, yil: 0, era: 0, at: 0 });
 // dışarıdan gelen her kayıt buradan geçer: yalnız bilinen alanlar. era: son sıfırlama ya da kod yükleme anı, at: son değişiklik
@@ -13,7 +13,7 @@ let n = 0; export function yaz(s, hemen) { try { const j = JSON.stringify(temiz(
 
 // ---- bulut: cloud-config.js null ise hiç yüklenmez ----
 export const bulut = { var: false, user: null, hal: '', son: 0, hata: '' }; let F, auth, db;
-export async function basla(kim) { if (!FIREBASE) return; F = await import('./firebase.min.js?v=12399904'); const { emu, ...cfg } = FIREBASE, app = F.initializeApp(cfg); auth = F.getAuth(app); db = F.getFirestore(app); if (emu) { F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); F.connectFirestoreEmulator(db, '127.0.0.1', 8080); bulut.dene = t => F.signInWithCredential(auth, F.GoogleAuthProvider.credential(t)); } bulut.var = true; F.onAuthStateChanged(auth, u => { bulut.user = u; let yeni = false; if (u) try { const o = localStorage.getItem(UID); yeni = !!o && o != u.uid; localStorage.setItem(UID, u.uid); } catch (e) { } kim(u, yeni); }); }
+export async function basla(kim) { if (!FIREBASE) return; F = await import('./firebase.min.js?v=1d534784'); const { emu, ...cfg } = FIREBASE, app = F.initializeApp(cfg); auth = F.getAuth(app); db = F.getFirestore(app); if (emu) { F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); F.connectFirestoreEmulator(db, '127.0.0.1', 8080); bulut.dene = t => F.signInWithCredential(auth, F.GoogleAuthProvider.credential(t)); } bulut.var = true; F.onAuthStateChanged(auth, u => { bulut.user = u; let yeni = false; if (u) try { const o = localStorage.getItem(UID); yeni = !!o && o != u.uid; localStorage.setItem(UID, u.uid); } catch (e) { } kim(u, yeni); }); }
 export const gir = () => F.signInWithPopup(auth, new F.GoogleAuthProvider()); // tıklama içinden, beklemeden çağrılmalı
 export const cik = () => F.signOut(auth);
 // Buluttaki ileriyse onu döndürür, değilse eldekini yazar. Tek işlemde olduğu için iki cihaz birbirini ezmez.

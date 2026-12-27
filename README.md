@@ -8,7 +8,7 @@
 
 [![Çırakları ve Tekir ile çarşıda bir çaycı](kapak.jpg)](https://milliontea.github.io)
 
-**One Million Teas** 🇬🇧 *A free 3D browser game about delivering one million glasses of tea in an Istanbul bazaar. Balance your hanging tray, hire helpers, chase surprise events. It opens in English outside Turkey, and you can switch the language from the main menu.*
+**One Million Teas** 🇬🇧 *A free 3D browser game about delivering one million glasses of tea in an Istanbul bazaar. Balance your hanging tray, hire helpers, chase surprise events, or open a room and play with up to 4 friends. It opens in English outside Turkey, and you can switch the language from the main menu.*
 
 ## Nasıl oynanır?
 
@@ -30,10 +30,17 @@
 - **Çıraklar.** Memo, Zeynep, Cemil, Elif ve Hasan kendi müşterisine çay taşır.
 - **Tekir.** Peşinden gelen kedi yerde bahşiş bulur.
 - **Yılbaşı.** 20 Aralık ile 7 Ocak arasında çarşıya kar yağar.
+- **Arkadaşınla oyna.** Oda aç, linki gönder: 2 ile 4 kişi aynı çarşıda birlikte çay dağıtır.
 - **İki dil.** Türkçe ve İngilizce.
 - **Kaldığın yerden devam.** Oyun kendiliğinden kaydeder. Google ile girersen kaydın her cihazda seninle gelir.
 
 ## Güncellemeler
+
+### 1.2 · 27 Aralık 2026: Arkadaşınla oyna
+- Oda aç, linki gönder, 2 ile 4 kişi aynı çarşıda çay dağıtın
+- Siparişler ortak: bardağı kim verirse parayı o alır
+- Büyük siparişi birlikte tamamlayın, ödülü herkes alır
+- “Yetiş!”, “Bu bende!” diye birbirinize seslenin
 
 ### 1.1 · 27 Aralık 2026: İngilizce geldi
 - Oyun artık Türkçe ve İngilizce

@@ -1,6 +1,6 @@
 // Yükseltmeler: kazanılan para burada harcanır. st.up = seviyeler, st.sahip = alınan kıyafetler, st.kiy = giyilen
-import { Lg, PR, yuzde } from './lang.js?v=12399904';
-import { YIL } from './mevsim.js?v=12399904';
+import { Lg, PR, yuzde } from './lang.js?v=1d534784';
+import { YIL } from './mevsim.js?v=1d534784';
 const yz = v => yuzde(Math.round(v * 100)), SEK = [['sen', Lg('Sen', 'You'), 0], ['cirak', Lg('Çıraklar', 'Helpers'), 1], ['carsi', Lg('Çarşı', 'Bazaar'), 2], ['kiy', Lg('Kıyafet', 'Outfits'), 3]];
 // g: sekme (yok: Sen, 1 Çıraklar, 2 Çarşı). Eski seviyelerin fiyatı ve kazancı değişmesin, yenileri sona eklenir.
 export const UP = [
