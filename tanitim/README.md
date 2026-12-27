@@ -30,11 +30,18 @@
 - **Çıraklar.** Memo, Zeynep, Cemil, Elif ve Hasan kendi müşterisine çay taşır.
 - **Tekir.** Peşinden gelen kedi yerde bahşiş bulur.
 - **Yılbaşı.** 20 Aralık ile 7 Ocak arasında çarşıya kar yağar.
-- **Arkadaşınla oyna.** Oda aç, linki gönder: 2 ile 4 kişi aynı çarşıda birlikte çay dağıtır.
+- **Arkadaşınla oyna.** Oda aç, linki gönder: 2 ile 4 kişi aynı müşterilere birlikte çay taşır, kazanılan para ortak kasaya girer.
+- **Konuşan çarşı.** Müşteri siparişini seslenir, esnaf yanından geçerken laf atar.
 - **İki dil.** Türkçe ve İngilizce.
 - **Kaldığın yerden devam.** Oyun kendiliğinden kaydeder. Google ile girersen kaydın her cihazda seninle gelir.
 
 ## Güncellemeler
+
+### 1.4 · 27 Aralık 2026: Çarşı konuşuyor
+- Müşteriler siparişini sesli veriyor, esnaf yanından geçerken laf atıyor, çaycı cevap veriyor
+- Odada tek kasa var: para birlikte kazanılıyor, yükseltmeler oradan alınıyor
+- Odadaki herkes aynı müşterileri ve aynı insanları görüyor
+- Altın bardak, bahşiş yağmuru ve bütün olaylar odada ortak
 
 ### 1.3 · 27 Aralık 2026: Kayıtlar ve karşılama
 - Esc menüsünde Kaydet düğmesi ve üç kayıt yeri

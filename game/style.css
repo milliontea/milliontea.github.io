@@ -76,3 +76,8 @@ html[lang=en] #menu h1{zoom:.86}
 #pnF{padding:12px 20px calc(14px + var(--b));border-top:2px solid rgba(74,15,18,.12)}#pnF button{display:block;width:100%;margin:0;min-height:54px;font-size:21px;border-radius:16px}@media(orientation:portrait){.pn.uzun{height:84%}}@media(max-height:480px){#pnF{padding-top:8px;padding-bottom:calc(9px + var(--b))}#pnF button{min-height:44px;font-size:19px}}
 #mnB #go{white-space:nowrap}@media(orientation:landscape) and (max-height:700px){#mnB #go{font-size:clamp(17px,2.6vw,27px)}}
 @media(orientation:portrait) and (max-height:700px){#menu h1{font-size:min(16.5vw,11vh)}#menu{gap:10px;padding-top:calc(20px + var(--t));padding-bottom:calc(30px + var(--b))}#mnB{gap:9px}}
+
+/* ortak kasa ve uzaktaki ortak siparişler */
+#ust #para.ort #paraT{display:grid;line-height:1;gap:1px}#para.ort #paraT::before{content:"Ortak kasa";font-size:12px;font-weight:700;line-height:1}html[lang=en] #para.ort #paraT::before{content:"Shared till"}
+.sip.uzak{opacity:.8}.sip.uzak b{scale:.68}.sip.uzak span,.sip.uzak i{display:none}
+.kasa{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0}.kasa b{font-size:30px;line-height:1.1}

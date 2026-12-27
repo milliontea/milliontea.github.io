@@ -4,10 +4,11 @@ Carry one million glasses of tea through a bazaar built on the real street plan 
 - Fill your tray, follow the orders and serve before the tea goes cold
 - Grab glowing surprises: double money, wind speed, tea time, raining tips
 - Take on big orders against the clock
+- Listen out: customers shout their orders and shopkeepers greet you as you pass
 - Hire Memo, Zeynep and Cemil, upgrade your tray, shoes and brew, and adopt a cat
 
 **Play with friends**
-Open a room and send the link. 2 to 4 players serve the same bazaar: orders are shared, and whoever serves the glass gets paid.
+Open a room and send the link. 2 to 4 players run the same bazaar with one shared till: you see the same customers, chase the same surprises and spend the money together. What you had in your pocket stays yours, and when you leave you take your share of the till with you.
 
 **Controls**
 - Computer: WASD to walk, Shift to run, mouse to look, E for upgrades, Esc to pause, 1 to 4 to call out to friends

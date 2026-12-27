@@ -3,3 +3,4 @@ harita/ham.json
 __pycache__/
 *.log
 *-debug.log
+__pycache__/
