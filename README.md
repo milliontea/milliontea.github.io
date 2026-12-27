@@ -10,6 +10,7 @@
 - `game/olay.js` çarşı olayları (altın bardak / hediye, büyük sipariş, yılbaşı saati), `game/efekt.js` parçacık, kar ve ışıklar, `game/mevsim.js` yılbaşı tarihleri (20 Aralık - 7 Ocak; denemede `window.TARIH`). Modeller: `blender/olay.py`.
 - Denemeler: `test/kural.js` olay kuralları, `test/yilbasi.js` görünüş, `test/yuk.js` çizim yükü.
 - `game/` oyunun kendisi (Three.js, derleme yok): `npx serve game`. `shot.js` ekran testi.
+- `game/lang.js` dil: metin eklerken `Lg('Türkçe', 'English')` yaz, sabit sayfa yazılarında `data-en`. Para işareti `PR` (₺ / $). Denemede `EN=1 node shot.js ...` İngilizce açar.
 - `game/kayit.js` kayıt (cihaz, kod, bulut), `game/hesap.js` Ayarlar'daki Kayıt bölümü, `game/cloud-config.js` Firebase web ayarı (`null` ise bulut kapalı). Deneme: `test/bulut.js`.
 
 ## Yayın
