@@ -1,6 +1,6 @@
 // Yenilikler: en yenisi başta. Oyuncu yeni sürümde ilk girdiğinde kendiliğinden görür. Her güncellemede buraya madde ekle.
 export const YENI = [
-  { v: '0.9', d: '27 Aralık 2026', t: 'Çay noktaları', l: ['Çarşının içine 8 semaver kondu: tepsiyi en yakınında doldur, ta ocağa dönme', 'Siparişler artık senin etrafından geliyor', 'Tepsin yetmezse müşteri kalanını bekliyor, içtiği çayın parasını da veriyor', 'Olaylar daha uzun sürüyor ve başlarken tepsini dolduruyor'] },
+  { v: '0.9.1', d: '27 Aralık 2026', t: 'Hata düzeltmeleri', l: ['Çeşitli hatalar düzeltildi'] },
   { v: '0.8', d: '27 Aralık 2026', t: 'Çarşı olayları ve yılbaşı', l: ['Sokakta parlayan sürprizi kap: iki kat para, rüzgâr gibi koşu, çay saati, bahşiş yağmuru', 'Arada büyük sipariş gelir, süresinde yetiştirene büyük ödül', 'Çarşıya kar yağdı: çam ağacı, ışıklar, kardan adamlar, yılbaşı şapkaları', 'Yılbaşı kıyafeti 7 Ocak’a kadar dükkânda', '31 Aralık gece yarısı havai fişek, yeni yılda hediye'] },
   { v: '0.7', d: '27 Aralık 2026', t: 'Serbest fare', l: ['Bilgisayarda kamera artık tıklamadan, fareyi oynatınca dönüyor', 'E yükseltmeleri, Esc ayarları açar; imleç o sırada geri gelir'] },
   { v: '0.6', d: '27 Aralık 2026', t: 'Menü ve ayarlar', l: ['Oyun artık bir ana menüyle açılıyor', 'Ses, kamera, görüntü ve kontrol ayarları geldi', 'Oyunu dişli düğmesinden ya da Esc ile durdurabilirsin', 'Her güncellemede neyin değiştiğini burada göreceksin'] },

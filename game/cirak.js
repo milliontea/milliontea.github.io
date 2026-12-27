@@ -5,6 +5,8 @@ const KIM = [
   { ad: 'Memo', l: { w: false, skin: 0xe2a877, shirt: 0xf2ead8, sleeve: 0xf2ead8, vest: 0xe07a1f, pant: 0x2b3a5a, hair: 0x2a1c14, top: 'kisa', shoe: 0xf0f0ea, k: .9 } },
   { ad: 'Zeynep', l: { skin: 0xf0c19a, shirt: 0x18a0a8, sleeve: 0x18a0a8, vest: 0xf2c230, pant: 0x3a2f4a, hair: 0x6b3f20, w: true, top: 'topuz', shoe: 0xc8302a, k: .89 } },
   { ad: 'Cemil', l: { w: false, skin: 0xc98a5c, shirt: 0xf2ead8, sleeve: 0xf2ead8, vest: 0x2f7a4a, pant: 0x4a4038, hair: 0x1a1614, top: 'takke', cap: 0x2f7a4a, shoe: 0x2a1c14, k: .93 } },
+  { ad: 'Elif', l: { skin: 0xd9a06e, shirt: 0xf6d6e0, sleeve: 0xf6d6e0, vest: 0xb0306a, pant: 0x2a3a52, hair: 0x1f1512, w: true, top: 'topuz', shoe: 0xf0f0ea, k: .9 } },
+  { ad: 'Hasan', l: { w: false, skin: 0xe8b98c, shirt: 0xdfeaf5, sleeve: 0xdfeaf5, vest: 0x2a5fb0, pant: 0x3a3230, hair: 0x7a4a24, top: 'kisa', shoe: 0x2a1c14, k: .95 } },
 ];
 export class Ciraklar {
   // g: { keep, P, solid, teslim(c, k, n), dolu(c), kap(), hiz() }

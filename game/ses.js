@@ -13,6 +13,7 @@ export class Ses {
   vurus(i, hizli) { const v = 'D.tkt.D.D.tkt.kk'[i % 16]; if (v == 'D') { this.tone(92, .2, .3); this.puf(170, .09, .25); } else if (v == 't') this.puf(2100, .05, .16); else if (v == 'k') this.puf(3000, .035, .07); if (hizli && i % 2 == 0) this.puf(5200, .03, .05); }
   patla() { if (!this.c) return; const at = .02; this.tone(70, .5, .25, 'sine', at); this.puf(240, .7, .5, at); for (let i = 0; i < 7; i++) this.puf(3000 + Math.random() * 2500, .05, .06, .25 + Math.random() * .7); }
   can() { let t = 0; for (const [n, d] of [[7, 1], [7, 1], [7, 2], [7, 1], [7, 1], [7, 2], [7, 1], [10, 1], [3, 1.5], [5, .5], [7, 3]]) { const f = 784 * 2 ** ((n - 3) / 12); this.tone(f, .5, .08, 'triangle', t); this.tone(f * 2.76, .22, .03, 'sine', t); this.tone(f * 5.4, .1, .015, 'sine', t); t += d * .21; } }
+  miyav() { this.tone(620, .12, .05, 'triangle'); this.tone(780, .16, .05, 'triangle', .09); this.tone(560, .2, .035, 'triangle', .22); }
   adim() { this.puf(260 + Math.random() * 120, .07, .16); } dok() { this.puf(1500, .22, .18); this.sin(.03); } dol() { this.puf(2200, .3, .1); this.sin(.05); }
   cagri() { this.tone(784, .16, .07, 'triangle'); this.tone(1047, .3, .07, 'triangle', .11); } para(k = 0) { const s = 2 ** (Math.min(k, 9) * 2 / 12); this.tone(988 * s, .12, .1, 'triangle'); this.tone(1319 * s, .35, .1, 'triangle', .08); } kac() { this.tone(330, .2, .08, 'triangle'); this.tone(247, .35, .08, 'triangle', .14); } carp() { this.puf(180, .16, .4); this.sin(.08); this.sin(.06); }
 }
