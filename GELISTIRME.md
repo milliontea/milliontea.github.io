@@ -1,0 +1,17 @@
+# Geliştirme notları
+
+- `harita/indir.py` gerçek binaları ve sokakları indirir (Overture Maps, © OpenStreetMap katkıcıları, ODbL), `harita/plan.py` oyun planını çıkarır.
+- `blender/insan.py` insan modelleri ve iskelet (`resim` ile önizleme), `blender/kaplama.py` kaplamalar, `blender/esya.py` eşya, `blender/carsi.py bak 2560 40` çarşıyı kurar ve ışığı pişirir (yaklaşık 5 dk, `PYTHONHASHSEED=0` ile). `temizle` yalnız ışık süzgecini yeniler.
+- `game/yenilik.js` sürüm notları: her güncellemede başa yeni madde ekle. `game/panel.js` ayarlar ve yenilikler panosu.
+- `game/kedi.js` Tekir (peşinden gelen kedi). Yeni yükseltme `game/dukkan.js` içindeki `UP` listesine eklenir; eski seviyelerin fiyatı ve kazancı değişmez. Deneme: `test/yukselt.js`.
+- `game/nokta.js` çay noktaları (semaver) ve yürüme uzaklığı: siparişler oyuncunun yakınından gelir. Deneme: `test/nokta.js`.
+- `game/olay.js` çarşı olayları (altın bardak / hediye, büyük sipariş, yılbaşı saati), `game/efekt.js` parçacık, kar ve ışıklar, `game/mevsim.js` yılbaşı tarihleri (20 Aralık - 7 Ocak; denemede `window.TARIH`). Modeller: `blender/olay.py`.
+- Denemeler: `test/kural.js` olay kuralları, `test/yilbasi.js` görünüş, `test/yuk.js` çizim yükü.
+- `game/` oyunun kendisi (Three.js, derleme yok): `npx serve game`. `shot.js` ekran testi.
+- `game/kayit.js` kayıt (cihaz, kod, bulut), `game/hesap.js` Ayarlar'daki Kayıt bölümü, `game/cloud-config.js` Firebase web ayarı (`null` ise bulut kapalı). Deneme: `test/bulut.js`.
+
+## Yayın
+Commit sonrası `./deploy.sh`: `game/` klasörünü sürüm damgasıyla `gh-pages` dalına yollar, site oradan açılır. Yeni sürümde `game/yenilik.js` ile birlikte `README.md` güncelleme listesi de yazılır.
+
+## Bulut kaydı
+Bir Milyar Tabak ile aynı Firebase projesini kullanır. `firestore.rules` iki oyunun kuralını birlikte içerir, konsola bu dosyanın tamamı yapıştırılır.

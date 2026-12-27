@@ -8,7 +8,7 @@ const anahtar = (k, ad, v) => `<div class="ay"><span id="l-${k}">${ad}</span><bu
 const sec = (k, ad, l) => `<div class="ay"><span id="l-${k}">${ad}</span><div class="sec" role="group" aria-labelledby="l-${k}">${l.map(([v, t]) => `<button data-s="${k}" data-v="${v}" aria-pressed="${A[k] == v}">${t}</button>`).join('')}</div></div>`;
 const GOR = { oto: 'Cihaz zorlanınca görüntü kendini ayarlar.', akici: 'Daha hızlı çalışır, uzaktaki ayrıntı azalır.', net: 'En keskin görüntü. Eski telefonlarda yavaşlayabilir.' };
 export class Pano {
-  // g: { oynuyor(), degisti(k), durum(ac), menu(), sil(), ozet() }
+  // g: { oynuyor(), degisti(k), durum(ac), menu(), sil(), ozet(), acildi(tur) }
   constructor(g) {
     this.g = g; this.el = $('panel'); this.ic = $('pnI'); this.tur = ''; $('pnK').onclick = () => this.kapat();
     this.ic.addEventListener('input', e => { const i = e.target, k = i.dataset.k; if (!k) return; A[k] = +i.value; i.style.setProperty('--v', (i.value - i.min) / (i.max - i.min)); i.previousElementSibling.textContent = '%' + i.value; this.yaz(k); });
@@ -17,7 +17,7 @@ export class Pano {
   }
   yaz(k) { yaz(KEY, JSON.stringify(A)); this.g.degisti(k); }
   sor() { $('silB').innerHTML = '<button data-i="sor" class="ince">Baştan başla</button>'; }
-  ac(tur, oto) { const ilk = !this.tur; if (ilk) this.once = document.activeElement; this.tur = tur; $('pnB').textContent = tur == 'ayar' ? 'Ayarlar' : oto ? 'Oyun güncellendi' : 'Yenilikler'; this.ic.innerHTML = tur == 'ayar' ? this.ayar() : this.yeni(oto); if (tur == 'ayar') this.sor(); this.el.hidden = false; this.ic.scrollTop = 0; if (ilk) this.g.durum(true); $('pnK').focus({ preventScroll: true }); }
+  ac(tur, oto) { const ilk = !this.tur; if (ilk) this.once = document.activeElement; this.tur = tur; $('pnB').textContent = tur == 'ayar' ? 'Ayarlar' : oto ? 'Oyun güncellendi' : 'Yenilikler'; this.ic.innerHTML = tur == 'ayar' ? this.ayar() : this.yeni(oto); if (tur == 'ayar') this.sor(); this.g.acildi(tur); this.el.hidden = false; this.ic.scrollTop = 0; if (ilk) this.g.durum(true); $('pnK').focus({ preventScroll: true }); }
   kapat() { if (!this.tur) return; this.tur = ''; this.el.hidden = true; this.g.durum(false); const o = this.once; if (o && o != document.body && o.id != 'bAy') o.focus({ preventScroll: true }); else document.activeElement.blur(); }
   ayar() {
     const oy = this.g.oynuyor();
@@ -26,7 +26,7 @@ export class Pano {
       `<h2>Kamera</h2>${surgu('kam', 'Dönüş hızı', 40, 200)}${anahtar('ters', 'Yukarı ve aşağı ters', A.ters)}` +
       `<h2>Görüntü</h2>${sec('gor', 'Kalite', [['oto', 'Otomatik'], ['akici', 'Akıcı'], ['net', 'Net']])}<p class="n" id="gorN">${GOR[A.gor]}</p>${document.fullscreenEnabled ? anahtar('tam', 'Tam ekran', !!document.fullscreenElement) : ''}` +
       `<h2>Kontroller</h2>${TOUCH ? sec('el', 'Yürüme çubuğu', [['sol', 'Solda'], ['sag', 'Sağda']]) + '<p class="n">Parmağını halkanın dışına taşırsan koşarsın. Ekranın öbür yarısı kamerayı çevirir.</p>' : '<dl><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Yürü (ok tuşları da olur)</dd><dt><kbd>Shift</kbd></dt><dd>Koş</dd><dt><kbd>Fare</kbd></dt><dd>Oynat, etrafa bak</dd><dt><kbd>E</kbd></dt><dd>Yükseltmeler</dd><dt><kbd>Esc</kbd></dt><dd>Durdur, imleci serbest bırak</dd></dl>'}` +
-      '<h2>Kayıt</h2><p class="n">İlerlemen bu cihazda kendiliğinden saklanıyor.</p><div id="silB"></div>';
+      '<h2>Kayıt</h2><div id="hsp"></div><div id="silB"></div>';
   }
   yeni(oto) {
     const eski = oto ? YENI.findIndex(n => n.v == oku(SKEY)) : 1, k = eski < 1 ? 1 : eski, bir = n => `<article class="nw"><h3>${n.t}<span>${n.v}</span></h3><small>${n.d}</small><ul>${n.l.map(x => `<li>${x}</li>`).join('')}</ul></article>`, r = YENI.slice(k); yaz(SKEY, SURUM);

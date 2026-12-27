@@ -1,6 +1,8 @@
 // Dünya: çarşı yapısı (ışık haritalı), eşya örnekleri, gökyüzü. Işık Blender'da pişti, eşyalar güneş/gök örnekleriyle aydınlanır.
 import * as T from './three.min.js';
-const bin = async u => (await fetch(u)).arrayBuffer(), js = async u => (await fetch(u)).json();
+// sitede her dosyaya sürüm damgası eklenir (deploy.sh), eski ve yeni dosya karışmaz
+export const yol = u => { const v = document.documentElement.dataset.v; return v ? u + '?v=' + v : u; };
+const bin = async u => (await fetch(yol(u))).arrayBuffer(), js = async u => (await fetch(yol(u))).json();
 // kis: soğuk kış ışığı 0..1 (yılbaşı), KAR: üste bakan açık yüzeylerde kar örtüsü
 export const LIGHT = `uniform vec3 sun; uniform float kis; const vec3 SUNC=vec3(1.75,1.42,1.02),SKYC=vec3(.62,.8,1.08),BNC=vec3(.52,.42,.31);
 vec3 shade(vec3 a,vec3 n,vec3 v,float sv,float kv,float ao,float metal,float em){float d=max(dot(n,sun),0.);vec3 amb=(mix(BNC*.75,SKYC,n.y*.5+.5)*(.16+.84*kv)+vec3(.13,.1,.07))*ao;vec3 c=a*(amb+SUNC*d*sv);
@@ -19,7 +21,7 @@ const SF = `uniform vec3 sun;in vec3 vN;in float vS;void main(){gl_FragColor=vec
 export const lin = h => [h >> 16 & 255, h >> 8 & 255, h & 255].map(v => (v / 255) ** 2.2);
 export class World {
   async init(scene, onStep) {
-    this.sc = scene; const step = p => p.then(r => (onStep(), r)); const [c, cb, e, eb, o2, ob, dk, lm] = await Promise.all([js('carsi.json'), bin('carsi.bin'), js('esya.json'), bin('esya.bin'), js('olay.json'), bin('olay.bin'), new T.TextureLoader().loadAsync('doku.webp'), new T.TextureLoader().loadAsync('isik.jpg')].map(step));
+    this.sc = scene; const step = p => p.then(r => (onStep(), r)); const [c, cb, e, eb, o2, ob, dk, lm] = await Promise.all([js('carsi.json'), bin('carsi.bin'), js('esya.json'), bin('esya.bin'), js('olay.json'), bin('olay.bin'), new T.TextureLoader().loadAsync(yol('doku.webp')), new T.TextureLoader().loadAsync(yol('isik.jpg'))].map(step));
     this.d = c; this.sun = new T.Vector3(...c.sun); this.uni = { sun: { value: this.sun }, kis: { value: 0 }, kar: { value: 0 } };
     // kaplama dizisi
     const S = 512, n = dk.image.height / S, cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d', { willReadFrequently: true }), data = new Uint8Array(S * S * 4 * n);

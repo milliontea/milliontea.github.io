@@ -1,5 +1,5 @@
 // İnsanlar: Blender'dan gelen tek parça yumuşak gövdeler, 21 kemikli iskelet. Kemikler bir dokuda, bütün kalabalık birkaç çizimde.
-import * as T from './three.min.js'; import { lin, LIGHT } from './dunya.js';
+import * as T from './three.min.js'; import { lin, LIGHT, yol } from './dunya.js';
 const pick = a => a[Math.random() * a.length | 0], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }, TAU = Math.PI * 2;
 const SKIN = [0xf0c19a, 0xe2a877, 0xc98a5c, 0x9a6440, 0xf4cfae], SHIRT = [0xf2ead8, 0x3f6f9a, 0xc8553a, 0x5a7a4a, 0xe0b04a, 0x7a4a6a, 0x2f4f5f, 0xd98a8a, 0x8a9ab0, 0x9c2f2a], PANT = [0x2b3444, 0x4a4038, 0x6b5a48, 0x39424e, 0x1f2a3a], HAIR = [0x2a1c14, 0x4a2f1c, 0x1a1614, 0x8a8078, 0x6b3f20];
 // görünüş: w kadın, top saç/şapka, yur yürüyüş tarzı (0 düz, 1 neşeli, 2 eller arkada, 3 telefona bakan), des desen, fat göbek
@@ -39,7 +39,7 @@ const dik = (x, d) => { const k = dt3(x, d); return nrm([x[0] - d[0] * k, x[1] -
 // iki kemikli çözüm: kök r, hedef t, kutup yönü e (eklemin baktığı yer) -> [orta, uç]
 const coz = (r, t, a, b, e) => { let d = sub(t, r), l = len(d); const m = (a + b) * .999; if (l > m) { d = d.map(v => v * m / l); l = m; } l = Math.max(l, Math.abs(a - b) + .01); const u = nrm(d), c = clamp((a * a + l * l - b * b) / (2 * a * l), -1, 1), s = Math.sqrt(1 - c * c), k = dt3(e, u), n = nrm([e[0] - u[0] * k, e[1] - u[1] * k, e[2] - u[2] * k]); return [[r[0] + (u[0] * c + n[0] * s) * a, r[1] + (u[1] * c + n[1] * s) * a, r[2] + (u[2] * c + n[2] * s) * a], [r[0] + u[0] * l, r[1] + u[1] * l, r[2] + u[2] * l], n]; };
 const N3 = () => new Float64Array(12);
-export async function insanYukle() { const [m, b] = await Promise.all([fetch('insan.json').then(r => r.json()), fetch('insan.bin').then(r => r.arrayBuffer())]); return { m, b }; }
+export async function insanYukle() { const [m, b] = await Promise.all([fetch(yol('insan.json')).then(r => r.json()), fetch(yol('insan.bin')).then(r => r.arrayBuffer())]); return { m, b }; }
 export class Crowd {
   constructor(w, max, { m, b }) {
     this.w = w; this.J = m.J; this.HN = m.HN; this.cam = { x: 0, z: 0 }; this.b = {}; this.cl = {}; for (const p of ['tepsi', 'bardak', 'bosbardak']) this.b[p] = w.inst(p, max + (p == 'tepsi' ? 1 : 60), true); for (const p of ['altinbardak', 'hediye', 'para']) this.b[p] = w.inst(p, p == 'para' ? 32 : 1, true); for (const p of ['tekir', 'tekirbacak', 'tekirkuyruk']) this.b[p] = w.inst(p, 4, true); for (const p in this.b) this.b[p].m.material = w.pmk;
