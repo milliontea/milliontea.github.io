@@ -22,11 +22,15 @@
 | Koş | `Shift` | Parmağını halkanın dışına taşır |
 | Etrafa bak | Fareyi oynat | Sağda parmağını sürükle |
 | Yükseltmeler | `E` | Üstteki para düğmesi |
+| Otomatik servis | `Q` | Otomatik düğmesi |
 
 ## Neler var?
 
 - **Gerçek harita.** Çarşının sokakları ve binaları Eminönü'nün gerçek haritasından çıkarıldı.
 - **Sürpriz olaylar.** İki kat para, rüzgâr gibi koşu, çay saati, bahşiş yağmuru, büyük sipariş.
+- **Demlik servisi.** Bardağın yanında demlik de bırak, tek bardak 32 çaya kadar sayılsın.
+- **Otomatik servis.** Yorulunca düğmeye bas, çaycı kendi kendine doldurup dağıtsın.
+- **Şubeler.** Karaköy'den Rize'ye 9 şube aç, sen yokken bile satsınlar.
 - **Çıraklar.** Memo, Zeynep, Cemil, Elif ve Hasan kendi müşterisine çay taşır.
 - **Tekir.** Peşinden gelen kedi yerde bahşiş bulur.
 - **Yılbaşı.** 20 Aralık ile 7 Ocak arasında çarşıya kar yağar.
@@ -36,6 +40,12 @@
 - **Kaldığın yerden devam.** Oyun kendiliğinden kaydeder. Google ile girersen kaydın her cihazda seninle gelir.
 
 ## Güncellemeler
+
+### 1.5 · 27 Aralık 2026: Bir milyona koş
+- Demlik servisi geldi: tek bardak 32 çaya kadar sayılıyor.
+- Otomatik düğmesiyle çaycı kendi kendine tepsiyi doldurup servis yapıyor.
+- Karaköy'den Rize'ye 9 şube. Oyun kapalıyken de satıyorlar.
+- Dakikada kaç çay sattığın ekranda, bir milyona giden yolda kutlamalar var.
 
 ### 1.4 · 27 Aralık 2026: Çarşı konuşuyor
 - Müşteriler siparişini sesli veriyor, esnaf yanından geçerken laf atıyor, çaycı cevap veriyor

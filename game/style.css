@@ -81,3 +81,8 @@ html[lang=en] #menu h1{zoom:.86}
 #ust #para.ort #paraT{display:grid;line-height:1;gap:1px}#para.ort #paraT::before{content:"Ortak kasa";font-size:12px;font-weight:700;line-height:1}html[lang=en] #para.ort #paraT::before{content:"Shared till"}
 .sip.uzak{opacity:.8}.sip.uzak b{scale:.68}.sip.uzak span,.sip.uzak i{display:none}
 .kasa{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0}.kasa b{font-size:30px;line-height:1.1}
+
+/* otomatik servis düğmesi, satış hızı, demlik katı */
+#hizC{display:block;width:max-content;font-size:15px;font-weight:700;color:var(--al);font-variant-numeric:tabular-nums}#tep em{font-style:normal;align-self:center;font-size:20px;font-weight:800;color:var(--al);padding-top:2px}
+#otoB{position:fixed;right:16px;bottom:calc(16px + var(--b));display:none;align-items:center;gap:9px;min-height:50px;margin:0;padding:3px 16px 0;border-radius:99px;font-size:18px;color:var(--kr);background:rgba(74,15,18,.78);box-shadow:none}.oyun #otoB{display:flex}.dur #otoB{display:none}#otoB i{width:13px;height:13px;margin-top:-3px;border-radius:50%;background:rgba(255,246,228,.35)}#otoB[aria-pressed=true]{background:var(--al);color:var(--ink)}#otoB[aria-pressed=true] i{background:var(--dem);animation:at .6s infinite alternate}#otoB kbd{padding:5px 7px 2px;font-size:13px;color:inherit;background:rgba(255,246,228,.16);border:0}#otoB[aria-pressed=true] kbd{background:rgba(58,21,18,.16)}
+.oda #laf{bottom:calc(76px + var(--b))}.solak #otoB{right:auto;left:16px}@media(pointer:coarse){#otoB kbd{display:none}}@media(max-width:480px){.oyun #tep{left:16px;translate:0}.oyun.solak #tep{left:auto;right:16px}#otoB{padding:3px 13px 0;font-size:16px;gap:7px}}@media(prefers-reduced-motion:reduce){#otoB i{animation:none!important}}
