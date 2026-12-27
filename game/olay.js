@@ -31,7 +31,7 @@ export class Olaylar {
   yer(a, b, gor) { const { P, W } = this.g, d = W.d; for (let i = 0; i < 90; i++) { const q = rnd(0, 6.283), r = rnd(a, b), x = P.x + Math.sin(q) * r, z = P.z + Math.cos(q) * r; if (!inside(d.walk, x, z)) continue; const n = nearest(d.walk, x, z); if (Math.hypot(n[0] - x, n[1] - z) < .9 || d.obs.some(([u, v, k]) => Math.hypot(u - x, v + z) < k + .8)) continue; if ((gor && i < 70) && hit(d.S, P.x, P.z, x, z) < 1) continue; return { x, z }; } return null; }
   cik() { const y = this.yer(8, 19, true); if (!y) { this.altT = 4; return; } this.alt = { ...y, t: 0, d: 34 * (1 + this.g.sans()) }; this.g.snd.pirilti(); if (!this.g.st.olay) this.duyur(YIL ? 'Sokakta bir hediye var!' : 'Altın bardak çıktı!', 'Kaybolmadan yetiş, içinden ne çıkacağı belli olmaz'); }
   kap() {
-    const g = this.g, a = this.alt; this.alt = null; g.st.olay = (g.st.olay | 0) + 1; g.ef.parla(a.x, 1, a.z, 40, RENK.altin, 4, .2); const c = ['iki', 'iki', 'iki', 'ruzgar', 'ruzgar', 'akin', 'akin', 'yagmur', 'yagmur', 'kasa'].filter(k => k != this.son && (g.st.olay > 1 || k == 'iki')); const k = c[Math.random() * c.length | 0];
+    const g = this.g, a = this.alt; this.alt = null; g.st.olay = (g.st.olay | 0) + 1; g.ef.parla(a.x, 1, a.z, 40, RENK.altin, 4, .2); const c = ['iki', 'iki', 'iki', 'ruzgar', 'ruzgar', 'akin', 'akin', 'yagmur', 'yagmur', 'kasa'].filter(k => g.st.olay > 1 ? k != this.son : k == 'iki'); /* ilk sürpriz hep iki kat para */ const k = c[Math.random() * c.length | 0];
     if (k == 'kasa') { this.son = k; const m = Math.round(g.birim() * 3 / 10) * 10; g.kazan(m); this.duyur(`+₺${g.fmt(m)}`, 'Esnaf aralarında bahşiş toplamış'); g.snd.zafer(); g.ef.konfeti(g.P.x, 1.6, g.P.z, 60); this.altT = rnd(35, 55); } else this.basla(k);
   }
   adim(dt) {
