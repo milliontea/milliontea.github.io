@@ -13,6 +13,6 @@ Open a room and send the link. 2 to 4 players serve the same bazaar: orders are 
 - Computer: WASD to walk, Shift to run, mouse to look, E for upgrades, Esc to pause, 1 to 4 to call out to friends
 - Phone: drag on one side to walk, past the ring to run, and on the other side to look
 
-Sign in to keep your save on every device. Playable in English and Turkish (Türkçe: Bir Milyon Çay).
+Your progress saves automatically, and the Esc menu lets you keep three saves of your own. Sign in to keep them on every device. Playable in English and Turkish (Türkçe: Bir Milyon Çay).
 
 Map data © OpenStreetMap contributors, Overture Maps.

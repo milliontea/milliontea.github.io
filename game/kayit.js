@@ -11,6 +11,11 @@ export function coz(c) { try { c = c.replace(/\s+/g, ''); if (!c.startsWith(PRE)
 export function oku() { for (const k of [KEY, BAK]) try { const s = temiz(JSON.parse(localStorage.getItem(k))); if (s) return s; } catch (e) { } return bos(); }
 let n = 0; export function yaz(s, hemen) { try { const j = JSON.stringify(temiz(s)); localStorage.setItem(KEY, j); if (hemen || n++ % 12 == 0) localStorage.setItem(BAK, j); } catch (e) { } }
 
+// oyuncunun elle aldığı 3 kayıt: [{ d: kod, at }]. İki cihaz arasında her yuvada yeni olan geçerli, silinen yuva d: '' olarak kalır
+export const yuvaTemiz = l => [0, 1, 2].map(i => { const q = Array.isArray(l) && l[i]; return q && typeof q.d == 'string' && q.d.length < 4000 ? { d: q.d, at: Math.min(Date.now(), num(q.at)) } : { d: '', at: 0 }; });
+export const birles = (a, b) => { a = yuvaTemiz(a); b = yuvaTemiz(b); return a.map((q, i) => b[i].at > q.at ? b[i] : q); };
+export async function yuvaEsitle(l) { if (!PATCH || !bulut.user) return l; let r; await patch.saves.update('yuvalar', q => { r = birles(l, q?.l); return q && JSON.stringify(yuvaTemiz(q.l)) == JSON.stringify(r) ? undefined : { v: 1, l: r }; }); return r; }
+
 // ---- bulut: cloud-config.js null ise hiç yüklenmez ----
 export const bulut = { var: false, user: null, hal: '', son: 0, hata: '' }; let F, auth, db;
 const kimlik = kim => u => { bulut.user = u; let yeni = false; if (u) try { const o = localStorage.getItem(UID); yeni = !!o && o != u.uid; localStorage.setItem(UID, u.uid); } catch (e) { } kim(u, yeni); };

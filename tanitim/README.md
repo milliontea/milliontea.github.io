@@ -36,6 +36,11 @@
 
 ## Güncellemeler
 
+### 1.3 · 27 Aralık 2026: Kayıtlar ve karşılama
+- Esc menüsünde Kaydet düğmesi ve üç kayıt yeri
+- Ana menüde Kayıtlar ve Nasıl oynanır sayfaları
+- İlk kez gelenlere kısa bir karşılama
+
 ### 1.2 · 27 Aralık 2026: Arkadaşınla oyna
 - Oda aç, linki gönder, 2 ile 4 kişi aynı çarşıda çay dağıtın
 - Siparişler ortak: bardağı kim verirse parayı o alır
