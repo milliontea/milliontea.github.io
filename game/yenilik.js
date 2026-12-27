@@ -1,5 +1,6 @@
 // Yenilikler: en yenisi başta. Oyuncu yeni sürümde ilk girdiğinde kendiliğinden görür. Her güncellemede buraya madde ekle.
 export const YENI = [
+  { v: '0.7', d: '27 Aralık 2026', t: 'Serbest fare', l: ['Bilgisayarda kamera artık tıklamadan, fareyi oynatınca dönüyor', 'E yükseltmeleri, Esc ayarları açar; imleç o sırada geri gelir'] },
   { v: '0.6', d: '27 Aralık 2026', t: 'Menü ve ayarlar', l: ['Oyun artık bir ana menüyle açılıyor', 'Ses, kamera, görüntü ve kontrol ayarları geldi', 'Oyunu dişli düğmesinden ya da Esc ile durdurabilirsin', 'Her güncellemede neyin değiştiğini burada göreceksin'] },
   { v: '0.5', d: '27 Aralık 2026', t: 'Yeni insanlar', l: ['Çarşıdaki herkes baştan yapıldı: gerçek yüzler, parmaklı eller, kıyafetler', 'Yürüyüş ve koşu yenilendi', 'Kimi telefona bakıyor, kimi ellerini arkada bağlıyor'] },
   { v: '0.4', d: '27 Aralık 2026', t: 'Çıraklar', l: ['Memo, Zeynep ve Cemil senin için çay taşıyor', 'Çırak eğitimiyle daha çok bardak, daha hızlı servis'] },

@@ -25,7 +25,7 @@ export class Pano {
       `<h2>Ses</h2>${surgu('ses', 'Oyun sesleri', 0, 100)}${surgu('ugul', 'Çarşı uğultusu', 0, 100)}` +
       `<h2>Kamera</h2>${surgu('kam', 'Dönüş hızı', 40, 200)}${anahtar('ters', 'Yukarı ve aşağı ters', A.ters)}` +
       `<h2>Görüntü</h2>${sec('gor', 'Kalite', [['oto', 'Otomatik'], ['akici', 'Akıcı'], ['net', 'Net']])}<p class="n" id="gorN">${GOR[A.gor]}</p>${document.fullscreenEnabled ? anahtar('tam', 'Tam ekran', !!document.fullscreenElement) : ''}` +
-      `<h2>Kontroller</h2>${TOUCH ? sec('el', 'Yürüme çubuğu', [['sol', 'Solda'], ['sag', 'Sağda']]) + '<p class="n">Parmağını halkanın dışına taşırsan koşarsın. Ekranın öbür yarısı kamerayı çevirir.</p>' : '<dl><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Yürü (ok tuşları da olur)</dd><dt><kbd>Shift</kbd></dt><dd>Koş</dd><dt><kbd>Fare</kbd></dt><dd>Basılı tutup sürükle, etrafa bak</dd><dt><kbd>E</kbd></dt><dd>Yükseltmeler</dd><dt><kbd>Esc</kbd></dt><dd>Durdur ve ayarlar</dd></dl>'}` +
+      `<h2>Kontroller</h2>${TOUCH ? sec('el', 'Yürüme çubuğu', [['sol', 'Solda'], ['sag', 'Sağda']]) + '<p class="n">Parmağını halkanın dışına taşırsan koşarsın. Ekranın öbür yarısı kamerayı çevirir.</p>' : '<dl><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Yürü (ok tuşları da olur)</dd><dt><kbd>Shift</kbd></dt><dd>Koş</dd><dt><kbd>Fare</kbd></dt><dd>Oynat, etrafa bak</dd><dt><kbd>E</kbd></dt><dd>Yükseltmeler</dd><dt><kbd>Esc</kbd></dt><dd>Durdur, imleci serbest bırak</dd></dl>'}` +
       '<h2>Kayıt</h2><p class="n">İlerlemen bu cihazda kendiliğinden saklanıyor.</p><div id="silB"></div>';
   }
   yeni(oto) {
