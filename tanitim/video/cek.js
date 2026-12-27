@@ -1,0 +1,17 @@
+// Tanıtım videosu: sahneyi kare kare çeker. node cek.js <çıktı klasörü> <sahne,sahne> [fps] [genişlik] [yükseklik] [dpr]; DIL=tr|en ATLA=5: hızlı önizleme, 5 karede bir
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
+const G = path.join(__dirname, '../../game'), [, , out, liste, fps = 30, w = 1280, h = 720, dpr = 1.5] = process.argv, TUR = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+(async () => {
+  const srv = http.createServer((q, r) => { const u = q.url.split('?')[0], f = path.join(G, u == '/' ? 'index.html' : u); if (/cloud-config/.test(u)) { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end('export const FIREBASE = null, ODA = null;'); } if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TUR[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  for (const ad of liste.split(',')) {
+    const t0 = Date.now(), c = await b.newContext({ viewport: { width: +w, height: +h }, deviceScaleFactor: +dpr, ignoreHTTPSErrors: true }), p = await c.newPage(); p.on('pageerror', e => console.log(ad, 'PAGEERR', (e.stack || e.message).slice(0, 400))); p.on('console', m => m.type() == 'error' && !/404/.test(m.text()) && console.log(ad, m.text().slice(0, 300)));
+    const kis = ad == 'yilbasi', gun = Date.UTC(new Date().getFullYear(), kis ? 11 : 5, kis ? 30 : 15, 15) - Date.now();
+    await p.addInitScript(g => { window.TARIH = g; let s = 7; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }, gun);
+    await p.goto(`http://localhost:${srv.address().port}/?lang=${process.env.DIL || 'en'}`); await p.waitForFunction(() => window.CAY && CAY.hazir, null, { timeout: 60000 }); await p.evaluate(() => document.fonts.ready); await p.evaluate(q => { CAY.pause(true); CAY.q(q); }, +dpr); await p.addScriptTag({ path: path.join(__dirname, 'sahne.js') });
+    const atla = +(process.env.ATLA || 1), sure = await p.evaluate(a => { VID.kur(a); return VID.sure(a); }, ad), n = Math.round(sure * fps), ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps / atla), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '11', '-pix_fmt', 'yuv420p', path.join(out, ad + '.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
+    let not; for (let i = 0; i < n; i++) { const son = i % atla == atla - 1; not = await p.evaluate(([d, c]) => VID.kare(d, c), [1 / fps, son]) || not; if (!son) continue; const j = await p.screenshot({ type: 'jpeg', quality: 95 }); if (!ff.stdin.write(j)) await new Promise(r => ff.stdin.once('drain', r)); }
+    ff.stdin.end(); await new Promise(r => ff.on('close', r)); fs.writeFileSync(path.join(out, ad + '.json'), JSON.stringify(await p.evaluate(() => VID.ses))); console.log(ad, n, 'kare', ((Date.now() - t0) / 1000).toFixed(0) + ' sn', not || '', await p.evaluate(() => [CAY.st.cay, CAY.st.para, CAY.tray.c.length] + '')); await c.close();
+  }
+  await b.close(); srv.close();
+})().catch(e => { console.log('HATA', e.message.slice(0, 400)); process.exit(1); });
