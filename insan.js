@@ -1,5 +1,5 @@
 // İnsanlar: Blender'dan gelen tek parça yumuşak gövdeler, 21 kemikli iskelet. Kemikler bir dokuda, bütün kalabalık birkaç çizimde.
-import * as T from './three.min.js?v=9361bec1'; import { lin, LIGHT, yol } from './dunya.js?v=9361bec1';
+import * as T from './three.min.js?v=db4efe97'; import { lin, LIGHT, yol } from './dunya.js?v=db4efe97';
 const pick = a => a[Math.random() * a.length | 0], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }, TAU = Math.PI * 2;
 const SKIN = [0xf0c19a, 0xe2a877, 0xc98a5c, 0x9a6440, 0xf4cfae], SHIRT = [0xf2ead8, 0x3f6f9a, 0xc8553a, 0x5a7a4a, 0xe0b04a, 0x7a4a6a, 0x2f4f5f, 0xd98a8a, 0x8a9ab0, 0x9c2f2a], PANT = [0x2b3444, 0x4a4038, 0x6b5a48, 0x39424e, 0x1f2a3a], HAIR = [0x2a1c14, 0x4a2f1c, 0x1a1614, 0x8a8078, 0x6b3f20];
 // görünüş: w kadın, top saç/şapka, yur yürüyüş tarzı (0 düz, 1 neşeli, 2 eller arkada, 3 telefona bakan), des desen, fat göbek

@@ -1,5 +1,5 @@
 // "Arkadaşınla oyna" penceresi: oda aç, koda gir, paylaş
-import { Lg, PR, PATCH } from './lang.js?v=9361bec1'; import { kodTemiz, adTemiz, RENKLER, LAFLAR, EN_COK } from './oda.js?v=9361bec1';
+import { Lg, PR, kisa, PATCH } from './lang.js?v=db4efe97'; import { kodTemiz, adTemiz, RENKLER, LAFLAR, EN_COK } from './oda.js?v=db4efe97';
 const $ = i => document.getElementById(i), AD = 'bir-milyon-cay-ad', TOUCH = matchMedia('(pointer:coarse)').matches;
 const adres = k => { const u = new URL(location.href); k ? u.searchParams.set('oda', k) : u.searchParams.delete('oda'); return u; };
 let dv = ''; // Patch'te davet adresle değil getLaunch ile gelir; sayfa yenilenince içinde olunan oda da böyle döner
@@ -25,7 +25,7 @@ export class OdaPano {
       this.kasa();
     }
   }
-  kasa() { const k = this.g.kasa, e = $('odT'); if (!e || !k.on) return; e.textContent = PR + this.g.fmt(k.toplam()); $('odH').textContent = Lg(`Payın ${PR}${this.g.fmt(k.pay())}, cebinde ${PR}${this.g.fmt(k.cep)}`, `Your share ${PR}${this.g.fmt(k.pay())}, in your pocket ${PR}${this.g.fmt(k.cep)}`); }
+  kasa() { const k = this.g.kasa, e = $('odT'); if (!e || !k.on) return; e.textContent = PR + kisa(k.toplam()); $('odH').textContent = Lg(`Payın ${PR}${kisa(k.pay())}, cebinde ${PR}${kisa(k.cep)}`, `Your share ${PR}${kisa(k.pay())}, in your pocket ${PR}${kisa(k.cep)}`); }
   not(t) { const e = $('odN'); if (e) e.textContent = t; }
   async baglan(kod) {
     const ad = adTemiz($('odA').value); try { localStorage.setItem(AD, ad); } catch (e) { } this.ad = ad; const l = [...$('odP').querySelectorAll('button')]; l.forEach(b => b.disabled = true); this.not(Lg('Bağlanıyor…', 'Connecting…'));

@@ -1,6 +1,6 @@
 // Tekir: çaycının peşinden gelen kedi. Arada yerde bahşiş bulur.
-import { Lg, PR } from './lang.js?v=9361bec1';
-import * as T from './three.min.js?v=9361bec1'; import { RENK } from './efekt.js?v=9361bec1';
+import { Lg, PR, kisa } from './lang.js?v=db4efe97';
+import * as T from './three.min.js?v=db4efe97'; import { RENK } from './efekt.js?v=db4efe97';
 const M = new T.Matrix4(), A = new T.Matrix4(), B = new T.Matrix4(), S = new T.Vector3(), BOY = 1.3, ang = a => Math.atan2(Math.sin(a), Math.cos(a));
 export class Kedi {
   // g: { P, W, crowd, ef, snd, solid, float, fmt, kazan, birim(), sure() (0: yok), kat() }
@@ -11,7 +11,7 @@ export class Kedi {
     // hedef: oyuncunun yarım adım gerisinde, yanında
     const hx = P.x + Math.cos(P.h) * .95 * this.yan - Math.sin(P.h) * .5, hz = P.z - Math.sin(P.h) * .95 * this.yan - Math.cos(P.h) * .5, dx = hx - this.x, dz = hz - this.z, d = Math.hypot(dx, dz), v = d < .35 ? 0 : Math.min(8.5, d * 2.6); this.v += (v - this.v) * Math.min(1, dt * 7);
     if (d > .01 && this.v > .05) { const x = this.x, z = this.z; this.x += dx / d * this.v * dt; this.z += dz / d * this.v * dt; g.solid(this, .15); if (Math.hypot(this.x - x, this.z - z) < this.v * dt * .3 && this.v > 1) this.yan = -this.yan; } this.h += ang((this.v > .3 ? Math.atan2(dx, dz) : P.h) - this.h) * Math.min(1, dt * 9); this.ph += dt * (this.v * 5.2);
-    if ((this.t -= dt) < 0) { this.t = s; const m = Math.max(5, Math.round(g.birim() * .12 / 5) * 5) * g.kat(); g.kazan(m); g.ef.parla(this.x, .5, this.z, 14, RENK.altin, 2); g.float(`${Lg('Tekir buldu', 'Tekir found')} +${PR}${g.fmt(m)}`, this.x, 1, this.z, 'iyi kucuk'); g.snd.miyav(); }
+    if ((this.t -= dt) < 0) { this.t = s; const m = Math.max(5, Math.round(g.birim() * .12 / 5) * 5) * g.kat(); g.kazan(m); g.ef.parla(this.x, .5, this.z, 14, RENK.altin, 2); g.float(`${Lg('Tekir buldu', 'Tekir found')} +${PR}${kisa(m)}`, this.x, 1, this.z, 'iyi kucuk'); g.snd.miyav(); }
   }
   ciz(time) {
     if (this.x === null) return; const { crowd, W } = this.g, k = Math.min(1, this.v / 2), L = W.light(this.x, this.z), put = (p, x, y, z, rx, rz = 0) => { B.makeRotationX(rx); if (rz) B.multiply(A.makeRotationZ(rz)); B.setPosition(x, y, z).premultiply(M); crowd.put(p, B, 0xffffff, L); };

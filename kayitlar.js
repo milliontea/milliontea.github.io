@@ -1,5 +1,5 @@
 // Kayıtlar: otomatik kaydın yanında oyuncunun kendi aldığı 3 kayıt. Cihazda durur; Patch'te giriş yapılmışsa hesaba da gider (kayit.js yuvaEsitle)
-import { Lg, PR, LOC } from './lang.js?v=9361bec1'; import * as K from './kayit.js?v=9361bec1';
+import { Lg, PR, kisa, LOC } from './lang.js?v=db4efe97'; import * as K from './kayit.js?v=db4efe97';
 const $ = i => document.getElementById(i), KEY = 'bir-milyon-cay-yuva', SON = KEY + '-son';
 const ad = i => Lg('Kayıt ', 'Save ') + (i + 1), saat = t => new Date(t).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }), tarih = t => new Date(t).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + saat(t);
 export class Kayitlar {
@@ -27,7 +27,7 @@ export class Kayitlar {
   temizle() { this.l = K.yuvaTemiz(); this.son = -1; this.yaz(); this.ciz(); }
   async esitle() { if (!K.bulut.user) return; try { const r = await K.yuvaEsitle(this.l); this.l = K.birles(this.l, r); this.hata = 0; this.yaz(); if (!this.sor) this.ciz(true); } catch (e) { this.hata = 1; console.warn('kayıtlar', e.code || e.message); } }
   ciz(sakin) {
-    const e = $('kyP'); if (!e) return; const { st, fmt } = this.g, oz = o => `${fmt(o.cay)} ${Lg('çay', 'teas')}, ${PR}${fmt(o.para)}`, yazi = $('kyN')?.textContent, bos = this.bos_();
+    const e = $('kyP'); if (!e) return; const { st, fmt } = this.g, oz = o => `${fmt(o.cay)} ${Lg('çay', 'teas')}, ${PR}${kisa(o.para)}`, yazi = $('kyN')?.textContent, bos = this.bos_();
     const yuva = i => { const o = this.dolu(i), s = this.sor?.i == i && this.sor.y; return `<article class="yv${o ? '' : ' bos'}"><h3>${ad(i)}${o && i == this.son ? `<span>${Lg('son kullanılan', 'last used')}</span>` : ''}</h3>` + (o ? `<p>${oz(o)}</p><small>${tarih(this.l[i].at)}</small>` : `<p class="n">${Lg('Boş', 'Empty')}</p>`) +
       (s ? `<p class="soru">${s == 'yukle' ? Lg(`Şu anki oyunun (${oz(st)}) yerine bu kayıt açılacak.`, `This will replace your current game (${oz(st)}).`) : s == 'sil' ? Lg('Bu kayıt silinecek. Geri alınamaz.', 'This save will be deleted. This can’t be undone.') : Lg('Bu kaydın üzerine şu anki oyunun yazılacak.', 'Your current game will overwrite this save.')}</p><div class="yb"><button data-y="${s}" data-n="${i}" class="kir">${s == 'yukle' ? Lg('Evet, yükle', 'Yes, load it') : s == 'sil' ? Lg('Evet, sil', 'Yes, delete') : Lg('Evet, kaydet', 'Yes, save')}</button><button data-y="vaz" class="ince">${Lg('Vazgeç', 'Cancel')}</button></div>`
         : `<div class="yb">${o ? `<button data-y="yukle" data-n="${i}">${Lg('Yükle', 'Load')}</button>` : ''}<button data-y="kaydet" data-n="${i}" class="ince"${bos ? ' disabled' : ''}>${o ? Lg('Üzerine kaydet', 'Overwrite') : Lg('Buraya kaydet', 'Save here')}</button>${o ? `<button data-y="sil" data-n="${i}" class="ince">${Lg('Sil', 'Delete')}</button>` : ''}</div>`) + '</article>'; };
