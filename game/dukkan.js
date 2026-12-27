@@ -1,4 +1,5 @@
 // Yükseltmeler: kazanılan para burada harcanır. st.up = seviyeler, st.sahip = alınan kıyafetler, st.kiy = giyilen
+import { YIL } from './mevsim.js';
 const yz = v => '%' + Math.round(v * 100);
 export const UP = [
   { k: 'tepsi', ad: 'Tepsi', c: [300, 1200, 4000, 12000], v: l => [6, 8, 10, 16, 20][l], y: v => v + ' bardak', not: l => l == 2 ? 'İki katlı tepsiye geçersin' : 'Büyük siparişler de gelir' },
@@ -11,6 +12,7 @@ export const UP = [
 ];
 export const KIY = [
   { k: 'klasik', ad: 'Klasik', c: 0, l: { vest: 0x8c1d26, shirt: 0xfaf6ea, sleeve: 0xfaf6ea, pant: 0x262c3a, top: 'kasket', cap: 0x6b5a44, shoe: 0x2a1c14 } },
+  { k: 'yilbasi', ad: 'Yılbaşı', c: 750, y: 1, l: { vest: 0xc8232a, shirt: 0xfaf6ea, sleeve: 0xfaf6ea, pant: 0x2a3a2e, top: 'noel', cap: 0xc8232a, shoe: 0x2a1c14 } }, // yalnız yılbaşında satılır, alan hep giyer
   { k: 'lacivert', ad: 'Lacivert', c: 500, l: { vest: 0x1f3f7a, shirt: 0xdfeaf5, sleeve: 0xdfeaf5, pant: 0x3a3f4a, top: 'kasket', cap: 0x1f3f7a, shoe: 0x2a1c14 } },
   { k: 'fesli', ad: 'Fesli', c: 1500, l: { vest: 0x1f7a5a, shirt: 0xfaf6ea, sleeve: 0xfaf6ea, pant: 0x4a2030, top: 'takke', cap: 0xb01c24, shoe: 0xb01c24 } },
   { k: 'cini', ad: 'Çini', c: 5000, l: { vest: 0x18a0a8, shirt: 0x1b4aa0, sleeve: 0xf2f5f5, pant: 0xf0ece0, top: 'takke', cap: 0x18a0a8, shoe: 0xb03020 } },
@@ -29,6 +31,6 @@ export class Dukkan {
   }
   ciz() {
     const { st, fmt } = this; document.getElementById('dpara').textContent = '₺' + fmt(st.para);
-    const sira = g => '<ul>' + UP.filter(u => !u.g == !g).map(u => { const l = sev(st, u.k), c = fiyat(st, u), son = c === undefined, kp = kapali(st, u), az = !son && (kp || c > st.para); return `<li><div><h3>${u.ad}</h3><p>${son ? u.y(u.v(l)) : `${u.y(u.v(l))} <b>→ ${u.y(u.v(l + 1))}</b>`}</p><p class="n">${son ? 'En üst seviye' : kp ? 'Önce bir çırak tut' : u.not(l)}</p><span class="pip" aria-label="Seviye ${l}/${u.c.length}">${u.c.map((_, i) => `<i${i < l ? ' class="d"' : ''}></i>`).join('')}</span></div>${son ? '<em>Tamam</em>' : `<button data-t="u" data-k="${u.k}"${az ? ' aria-disabled="true"' : ''} aria-label="${u.ad} yükselt, ₺${fmt(c)}">₺${fmt(c)}</button>`}</li>`; }).join('') + '</ul>'; this.li.innerHTML = `<h2>Çıraklar</h2>${st.cirCay ? `<p>Çırakların bugüne kadar ${fmt(st.cirCay)} çay dağıttı.</p>` : ''}` + sira(1) + '<h2>Sen</h2>' + sira(0) + '<h2>Kıyafet</h2><div class="kiy">' + KIY.map(q => { const v = !q.c || st.sahip.includes(q.k), g = st.kiy == q.k; return `<button data-t="k" data-k="${q.k}" aria-pressed="${g}"${!v && q.c > st.para ? ' aria-disabled="true"' : ''}><i style="background:linear-gradient(${hex(q.l.cap)} 28%,${hex(q.l.shirt)} 28% 42%,${hex(q.l.vest)} 42% 74%,${hex(q.l.pant)} 74%)"></i>${q.ad}<small>${g ? 'Üstünde' : v ? 'Giy' : '₺' + fmt(q.c)}</small></button>`; }).join('') + '</div>';
+    const sira = g => '<ul>' + UP.filter(u => !u.g == !g).map(u => { const l = sev(st, u.k), c = fiyat(st, u), son = c === undefined, kp = kapali(st, u), az = !son && (kp || c > st.para); return `<li><div><h3>${u.ad}</h3><p>${son ? u.y(u.v(l)) : `${u.y(u.v(l))} <b>→ ${u.y(u.v(l + 1))}</b>`}</p><p class="n">${son ? 'En üst seviye' : kp ? 'Önce bir çırak tut' : u.not(l)}</p><span class="pip" aria-label="Seviye ${l}/${u.c.length}">${u.c.map((_, i) => `<i${i < l ? ' class="d"' : ''}></i>`).join('')}</span></div>${son ? '<em>Tamam</em>' : `<button data-t="u" data-k="${u.k}"${az ? ' aria-disabled="true"' : ''} aria-label="${u.ad} yükselt, ₺${fmt(c)}">₺${fmt(c)}</button>`}</li>`; }).join('') + '</ul>'; this.li.innerHTML = `<h2>Çıraklar</h2>${st.cirCay ? `<p>Çırakların bugüne kadar ${fmt(st.cirCay)} çay dağıttı.</p>` : ''}` + sira(1) + '<h2>Sen</h2>' + sira(0) + '<h2>Kıyafet</h2><div class="kiy">' + KIY.filter(q => !q.y || YIL || st.sahip.includes(q.k)).map(q => { const v = !q.c || st.sahip.includes(q.k), g = st.kiy == q.k; return `<button data-t="k" data-k="${q.k}" aria-pressed="${g}"${!v && q.c > st.para ? ' aria-disabled="true"' : ''}><i style="background:linear-gradient(${hex(q.l.cap)} 28%,${hex(q.l.shirt)} 28% 42%,${hex(q.l.vest)} 42% 74%,${hex(q.l.pant)} 74%)"></i>${q.ad}<small>${g ? 'Üstünde' : v ? 'Giy' : '₺' + fmt(q.c)}</small></button>`; }).join('') + '</div>';
   }
 }
