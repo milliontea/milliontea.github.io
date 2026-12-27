@@ -1,5 +1,5 @@
 // Ayarlar ve yenilikler. A: ayarlar, cihazda saklanır. Pano aynı anda tek şey gösterir ve oyunu durdurur.
-import { Lg, EN, yuzde, setLang } from './lang.js';
+import { Lg, EN, PATCH, yuzde, setLang } from './lang.js';
 import { YENI } from './yenilik.js';
 const KEY = 'bir-milyon-cay-ayar', SKEY = 'bir-milyon-cay-surum', $ = i => document.getElementById(i), TOUCH = matchMedia('(pointer:coarse)').matches, oku = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, yaz = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
 export const A = { ses: 70, ugul: 70, kam: 100, ters: false, gor: 'oto', el: 'sol' }; try { const o = JSON.parse(oku(KEY)) || {}; for (const k in A) if (typeof o[k] == typeof A[k]) A[k] = o[k]; } catch (e) { }
@@ -25,7 +25,7 @@ export class Pano {
     return (oy ? `<div class="iki ust"><button data-i="devam">${Lg('Devam et', 'Resume')}</button><button data-i="menu" class="ince">${Lg('Ana menü', 'Main menu')}</button></div>${this.g.oda() ? `<button data-i="oda" class="ince tam">${Lg('Arkadaşınla oyna', 'Play with friends')}</button>` : ''}` : '') +
       `<h2>${Lg('Ses', 'Sound')}</h2>${surgu('ses', Lg('Oyun sesleri', 'Game sounds'), 0, 100)}${surgu('ugul', Lg('Çarşı uğultusu', 'Bazaar ambience'), 0, 100)}` +
       `<h2>${Lg('Kamera', 'Camera')}</h2>${surgu('kam', Lg('Dönüş hızı', 'Turn speed'), 40, 200)}${anahtar('ters', Lg('Yukarı ve aşağı ters', 'Invert up and down'), A.ters)}` +
-      `<h2>${Lg('Görüntü', 'Graphics')}</h2>${sec('gor', Lg('Kalite', 'Quality'), [['oto', Lg('Otomatik', 'Auto')], ['akici', Lg('Akıcı', 'Smooth')], ['net', Lg('Net', 'Sharp')]])}<p class="n" id="gorN">${GOR[A.gor]}</p>${document.fullscreenEnabled ? anahtar('tam', Lg('Tam ekran', 'Full screen'), !!document.fullscreenElement) : ''}` +
+      `<h2>${Lg('Görüntü', 'Graphics')}</h2>${sec('gor', Lg('Kalite', 'Quality'), [['oto', Lg('Otomatik', 'Auto')], ['akici', Lg('Akıcı', 'Smooth')], ['net', Lg('Net', 'Sharp')]])}<p class="n" id="gorN">${GOR[A.gor]}</p>${document.fullscreenEnabled && !PATCH ? anahtar('tam', Lg('Tam ekran', 'Full screen'), !!document.fullscreenElement) : ''}` +
       `<h2>${Lg('Kontroller', 'Controls')}</h2>${TOUCH ? sec('el', Lg('Yürüme çubuğu', 'Movement stick'), [['sol', Lg('Solda', 'Left')], ['sag', Lg('Sağda', 'Right')]]) + Lg('<p class="n">Parmağını halkanın dışına taşırsan koşarsın. Ekranın öbür yarısı kamerayı çevirir.</p>', '<p class="n">Drag past the ring to run. The other half of the screen turns the camera.</p>') : `<dl><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>${Lg('Yürü (ok tuşları da olur)', 'Walk (arrow keys work too)')}</dd><dt><kbd>Shift</kbd></dt><dd>${Lg('Koş', 'Run')}</dd><dt><kbd>${Lg('Fare', 'Mouse')}</kbd></dt><dd>${Lg('Oynat, etrafa bak', 'Move to look around')}</dd><dt><kbd>E</kbd></dt><dd>${Lg('Yükseltmeler', 'Upgrades')}</dd><dt><kbd>Esc</kbd></dt><dd>${Lg('Durdur, imleci serbest bırak', 'Pause and free the cursor')}</dd></dl>`}` +
       dil + `<h2>${Lg('Kayıt', 'Save')}</h2><div id="hsp"></div><div id="silB"></div>`;
   }

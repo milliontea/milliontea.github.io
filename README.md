@@ -12,6 +12,7 @@
 - `game/` oyunun kendisi (Three.js, derleme yok): `npx serve game`. `shot.js` ekran testi.
 - `game/lang.js` dil: metin eklerken `Lg('Türkçe', 'English')` yaz, sabit sayfa yazılarında `data-en`. Para işareti `PR` (₺ / $). Denemede `EN=1 node shot.js ...` İngilizce açar.
 - `game/oda.js` birlikte oynama (Firebase Realtime Database, kurallar `database.rules.json`, adres `cloud-config.js` içinde `ODA`), `game/odapano.js` penceresi, `game/oda.min.js` Firebase'in yalnız veritabanı kısmı. Oda sahibi yok: herkes kendi düğümünü yazar, çıkınca düğümü silinir. Deneme: `firebase emulators:exec --project demo-tabak --only database "node test/oda.js"`.
+- `game/oda-patch.js` aynı oyunun patch.gg sürümündeki odası; `patch.sh` Patch klasörünü kurar (Firebase'siz), `test/patch.js` orada iki oyuncuyla dener.
 - `game/kayit.js` kayıt (cihaz, kod, bulut), `game/hesap.js` Ayarlar'daki Kayıt bölümü, `game/cloud-config.js` Firebase web ayarı (`null` ise bulut kapalı). Deneme: `test/bulut.js`.
 
 ## Yayın

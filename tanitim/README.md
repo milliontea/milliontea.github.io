@@ -8,7 +8,7 @@
 
 [![Çırakları ve Tekir ile çarşıda bir çaycı](kapak.jpg)](https://milliontea.github.io)
 
-**One Million Teas** 🇬🇧 *A free 3D browser game about delivering one million glasses of tea in an Istanbul bazaar. Balance your hanging tray, hire helpers, chase surprise events, or open a room and play with up to 4 friends. It opens in English outside Turkey, and you can switch the language from the main menu.*
+**One Million Teas** 🇬🇧 *A free 3D browser game about delivering one million glasses of tea in an Istanbul bazaar. Balance your hanging tray, hire helpers, chase surprise events, or open a room and play with up to 3 friends. It opens in English outside Turkey, and you can switch the language from the main menu.*
 
 ## Nasıl oynanır?
 

@@ -1,31 +1,39 @@
 // Birlikte oynama. Herkes yalnız kendi düğümünü yazar (oda/KOD/o/<kişi>), oda sahibi yoktur: kim çıkarsa düğümü silinir, kalanlar devam eder.
 // Düğüm: m künye, x konum, s açtığı siparişler, v siparişlere verdiği bardaklar, b büyük sipariş, g ona katkısı, l söylediği laf. Gelen hiçbir değere güvenilmez.
-import * as C from './cloud-config.js'; import { Lg } from './lang.js'; import { look, adimFaz } from './insan.js'; import { KIY, UP } from './dukkan.js';
+import * as C from './cloud-config.js'; import { Lg, PATCH } from './lang.js'; import { look, adimFaz } from './insan.js'; import { KIY, UP } from './dukkan.js';
 export const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', RENKLER = ['#ffc94d', '#6fe0d2', '#ff9dba', '#b7e27a'], EN_COK = 4;
 export const LAFLAR = [Lg('Yetiş!', 'Help!'), Lg('Bu bende!', 'I’ve got it!'), Lg('Buraya gel!', 'Come here!'), Lg('Eline sağlık!', 'Nice one!')];
-export const kodTemiz = s => { const k = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return k.length == 6 && [...k].every(c => ABC.includes(c)) ? k : ''; };
+export const kodTemiz = s => { const k = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return k.length == 6 && (PATCH || [...k].every(c => ABC.includes(c))) ? k : ''; };
 export const adTemiz = s => String(s || '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, 12);
 const YUZ = [{ sakal: true, must: false, skin: 0xc98a5c, hair: 0x1f1512, k: 1.06 }, { sakal: false, must: true, gozluk: true, skin: 0xf0c19a, hair: 0xa85a28, k: 1 }, { sakal: false, must: false, skin: 0xe8b98c, hair: 0x4a2a18, k: .98 }, { sakal: false, must: true, skin: 0xd9a06e, hair: 0xc8c2b8, k: 1.02 }];
-const rasgele = (n, a) => { const r = crypto.getRandomValues(new Uint32Array(n)); return Array.from(r, v => a[v % a.length]).join(''); }, sayi = (v, a, b) => typeof v == 'number' && isFinite(v) ? Math.min(b, Math.max(a, v)) : null, ang = a => Math.atan2(Math.sin(a), Math.cos(a)), sure = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('sure')), ms))]);
+export const rasgele = (n, a) => { const r = crypto.getRandomValues(new Uint32Array(n)); return Array.from(r, v => a[v % a.length]).join(''); }, sayi = (v, a, b) => typeof v == 'number' && isFinite(v) ? Math.min(b, Math.max(a, v)) : null, ang = a => Math.atan2(Math.sin(a), Math.cos(a)), sure = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('sure')), ms))]);
 let F, db;
 export class Oda {
   // g: { P, st, tray, keep(), orders, kapat(o), ekle(dükkân, bardak, uzaklık, süre, müdavim, süs), kunye(), uzak(k), kediYap(P, var), solid, olay(), degisti(), geldi(ad), gitti(ad), laf(f, yazı) }
-  constructor(g) { this.g = g; this.var = !!C.ODA; this.on = false; this.l = []; this.kod = ''; this.fark = 0; this.no = 0; this.kapali = new Set(); this.dinle = []; this.b = null; this.biten = new Set(); addEventListener('pagehide', () => this.on && F.remove(this.ben)); addEventListener('pageshow', e => e.persisted && this.on && this.hepsi()); document.addEventListener('visibilitychange', () => { if (this.on) { this.me.m.u = document.hidden ? 1 : 0; this.yaz('m', this.me.m); } }); }
+  constructor(g) { this.g = g; this.var = !!C.ODA; this.on = false; this.l = []; this.kod = ''; this.fark = 0; this.no = 0; this.kapali = new Set(); this.dinle = []; this.b = null; this.biten = new Set(); addEventListener('pagehide', () => this.on && this.sakla()); addEventListener('pageshow', e => e.persisted && this.on && this.hepsi()); document.addEventListener('visibilitychange', () => { if (this.on) { this.me.m.u = document.hidden ? 1 : 0; this.yaz('m', this.me.m); } }); }
   simdi() { return Date.now() + this.fark; }
   yaz(yer, v) { if (this.on) F.set(F.ref(db, `oda/${this.kod}/o/${this.pid}/${yer}`), v).catch(e => console.warn('oda', yer, e.code || e.message)); }
   hepsi() { this.sonHepsi = Date.now(); F.onDisconnect(this.ben).remove(); F.set(this.ben, this.me).catch(e => console.warn('oda', e.code || e.message)); }
+  // ---- bağlantı: Patch sürümü (oda-patch.js) yalnız bu parçaları değiştirir
+  async baglan(kod) {
+    if (!F) { F = await import('./oda.min.js'); const { emu, ...cfg } = C.FIREBASE; db = F.getDatabase(F.initializeApp({ ...cfg, databaseURL: C.ODA }, 'oda')); if (emu) F.connectDatabaseEmulator(db, '127.0.0.1', 9000); } else F.goOnline(db);
+    this.kod = kod || rasgele(6, ABC); this.kok = F.ref(db, `oda/${this.kod}/o`); const v = (await sure(F.get(this.kok), 12000)).val() || {}; this.pid = rasgele(8, 'abcdefghijkmnpqrstuvwxyz23456789'); this.ben = F.ref(db, `oda/${this.kod}/o/${this.pid}`); return v;
+  }
+  izle() { return [F.onValue(F.ref(db, '.info/serverTimeOffset'), q => { this.fark = q.val() || 0; }), F.onValue(F.ref(db, '.info/connected'), q => { const b = !!q.val(); if (b && this.kopuk) this.hepsi(); this.kopuk = !b; this.g.degisti(); }), F.onValue(this.kok, q => { try { this.esle(q.val() || {}); } catch (e) { console.error(e); } }, e => console.warn('oda', e.code || e.message))]; }
+  birak() { const b = this.ben; F.onDisconnect(b).cancel(); sure(F.remove(b), 3000).catch(() => { }).finally(() => { if (!this.on && !this.mesgul) F.goOffline(db); }); }
+  kop() { if (db) F.goOffline(db); }
+  sakla() { F.remove(this.ben); }
   // kod yoksa yeni oda açar
   async gir(kod) {
     if (this.on || this.mesgul) return; this.mesgul = true;
     try {
-      if (!F) { F = await import('./oda.min.js'); const { emu, ...cfg } = C.FIREBASE; db = F.getDatabase(F.initializeApp({ ...cfg, databaseURL: C.ODA }, 'oda')); if (emu) F.connectDatabaseEmulator(db, '127.0.0.1', 9000); } else F.goOnline(db);
-      this.kod = kod || rasgele(6, ABC); const kok = F.ref(db, `oda/${this.kod}/o`), v = (await sure(F.get(kok), 12000)).val() || {}, var_ = Object.values(v).filter(q => q && q.m); if (var_.length >= EN_COK) throw new Error('dolu');
-      this.pid = rasgele(8, 'abcdefghijkmnpqrstuvwxyz23456789'); this.ben = F.ref(db, `oda/${this.kod}/o/${this.pid}`); let s = 0; while (var_.some(q => q.m.s == s)) s++; this.me = { m: { ...this.g.kunye(), s: s % EN_COK, u: 0 }, x: this.konum(), s: {}, v: {} }; this.on = true; this.xT = 0;
-      for (const o of this.g.orders) this.siparis(o); this.hepsi(); this.dinle = [F.onValue(F.ref(db, '.info/serverTimeOffset'), q => { this.fark = q.val() || 0; }), F.onValue(F.ref(db, '.info/connected'), q => { const b = !!q.val(); if (b && this.kopuk) this.hepsi(); this.kopuk = !b; this.g.degisti(); }), F.onValue(kok, q => { try { this.esle(q.val() || {}); } catch (e) { console.error(e); } }, e => console.warn('oda', e.code || e.message))];
+      const v = await this.baglan(kod), var_ = Object.values(v).filter(q => q && q.m); if (var_.length >= EN_COK) throw new Error('dolu');
+      let s = 0; while (var_.some(q => q.m.s == s)) s++; this.me = { m: { ...this.g.kunye(), s: s % EN_COK, u: 0 }, x: this.konum(), s: {}, v: {} }; this.on = true; this.xT = 0;
+      for (const o of this.g.orders) this.siparis(o); this.hepsi(); this.dinle = this.izle();
       return this.kod;
-    } catch (e) { this.on = false; if (db) F.goOffline(db); throw e; } finally { this.mesgul = false; }
+    } catch (e) { this.on = false; this.kop(); throw e; } finally { this.mesgul = false; }
   }
-  cik() { if (!this.on) return; for (const d of this.dinle) d(); this.dinle = []; this.on = false; const b = this.ben; F.onDisconnect(b).cancel(); sure(F.remove(b), 3000).catch(() => { }).finally(() => { if (!this.on && !this.mesgul) F.goOffline(db); }); for (const f of this.l) f.el.remove(); this.l = []; for (const o of [...this.g.orders]) if (o.sh) this.g.kapat(o); else o.id = undefined; this.kapali.clear(); this.biten.clear(); this.b = null; this.kopuk = false; this.kod = ''; this.g.degisti(); }
+  cik() { if (!this.on) return; for (const d of this.dinle) d(); this.dinle = []; this.on = false; this.birak(); for (const f of this.l) f.el.remove(); this.l = []; for (const o of [...this.g.orders]) if (o.sh) this.g.kapat(o); else o.id = undefined; this.kapali.clear(); this.biten.clear(); this.b = null; this.kopuk = false; this.kod = ''; this.g.degisti(); }
   kes(v) { v ? F.goOffline(db) : F.goOnline(db); } // deneme: internet kopması
   konum() { const { P, tray } = this.g, n = v => +v.toFixed(2); return [n(P.x), n(P.z), n(ang(P.h)), n(P.v < .08 ? 0 : P.v), tray.c.length].join(); }
   kunye() { if (!this.on) return; const m = { ...this.me.m, ...this.g.kunye() }; if (JSON.stringify(m) != JSON.stringify(this.me.m)) { this.me.m = m; this.yaz('m', m); } }
