@@ -1,5 +1,5 @@
 // Çıraklar: ocaktan çay alır, kendi müşterisine yürür, geri döner. Yol, ocağa uzaklık haritasından çıkar.
-import { inside, nearest } from './dunya.js?v=d33fabe5'; import { look, adimFaz } from './insan.js?v=d33fabe5'; import { YIL } from './mevsim.js?v=d33fabe5';
+import { inside, nearest } from './dunya.js?v=12399904'; import { look, adimFaz } from './insan.js?v=12399904'; import { YIL } from './mevsim.js?v=12399904';
 const H = .4, rnd = (a, b) => a + Math.random() * (b - a), ang = a => Math.atan2(Math.sin(a), Math.cos(a));
 const KIM = [
   { ad: 'Memo', l: { w: false, skin: 0xe2a877, shirt: 0xf2ead8, sleeve: 0xf2ead8, vest: 0xe07a1f, pant: 0x2b3a5a, hair: 0x2a1c14, top: 'kisa', shoe: 0xf0f0ea, k: .9 } },

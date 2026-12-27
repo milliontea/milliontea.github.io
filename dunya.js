@@ -1,5 +1,5 @@
 // Dünya: çarşı yapısı (ışık haritalı), eşya örnekleri, gökyüzü. Işık Blender'da pişti, eşyalar güneş/gök örnekleriyle aydınlanır.
-import * as T from './three.min.js?v=d33fabe5';
+import * as T from './three.min.js?v=12399904';
 // sitede her dosyaya sürüm damgası eklenir (deploy.sh), eski ve yeni dosya karışmaz
 export const yol = u => { const v = document.documentElement.dataset.v; return v ? u + '?v=' + v : u; };
 const bin = async u => (await fetch(yol(u))).arrayBuffer(), js = async u => (await fetch(yol(u))).json();

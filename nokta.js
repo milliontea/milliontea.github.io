@@ -1,5 +1,5 @@
 // Çay noktaları: çarşıya dağılmış semaverler. Yürüme uzaklığı ızgarası da burada: sipariş oyuncunun yakınından gelsin diye.
-import { inside } from './dunya.js?v=d33fabe5';
+import { inside } from './dunya.js?v=12399904';
 const H = .4, G = 420, O = 170, YON = [1, -1, G, -G], hz = (x, z) => (Math.round(x / H) + O) * G + Math.round(z / H) + O;
 // x, z, yön: dükkânlara en yakın ve yolu daraltmayan yerler hesapla seçildi (dükkân başına ortalama 9 m)
 const YER = [[-35, 10.25, -1.45], [51.25, 5.25, 2.55], [4, 30, -2.14], [-11.75, -30.5, .99], [-7.5, 42.25, .17], [31.75, -33.75, .9], [19.75, 5.25, -2.14], [-21.5, -48, -.59]];

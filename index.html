@@ -1,8 +1,12 @@
 <!DOCTYPE html>
-<html lang="tr" data-v="d33fabe5">
+<html lang="tr" data-v="12399904">
 <head>
 <meta charset="utf-8">
 <title>Bir Milyon Çay</title>
+<script>
+// Dil: ?lang= ya da kayıtlı tercih; yoksa cihazın dili Türkçeyse ya da saati Türkiye'ye ayarlıysa Türkçe, değilse İngilizce
+(function () { var h = document.documentElement, q = /[?&]lang=(tr|en)/.exec(location.search), l = q && q[1]; try { l = l || localStorage.getItem('bir-milyon-cay-dil'); } catch (e) { } if (l != 'tr' && l != 'en') { l = 'en'; try { if (/^tr/i.test(navigator.language) || /Istanbul|Turkey/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) l = 'tr'; } catch (e) { l = 'tr'; } } h.lang = l; if (l == 'en') document.title = 'One Million Teas'; })();
+</script>
 <meta name="claude:search" content="Bir Milyon Çay: Eminönü çarşısında askılı tepsiyle çay yetiştirme oyunu. WASD ya da parmakla koş, tepsiyi dengele, dükkânlara çay dağıt. 3D tea delivery bazaar game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#7d1a1f">
@@ -10,28 +14,29 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Milyon Çay">
-<meta name="description" content="Eminönü çarşısında askılı tepsiyle çay yetiştir. Telefonda ve bilgisayarda, tarayıcıdan, ücretsiz.">
-<meta property="og:title" content="Bir Milyon Çay">
-<meta property="og:description" content="Eminönü çarşısında askılı tepsiyle çay yetiştir. Tarayıcıdan, ücretsiz.">
+<meta name="description" content="Eminönü çarşısında askılı tepsiyle çay yetiştir. Telefonda ve bilgisayarda, tarayıcıdan, ücretsiz. One Million Teas: a free 3D tea delivery game in an Istanbul bazaar.">
+<meta property="og:title" content="Bir Milyon Çay / One Million Teas">
+<meta property="og:description" content="Eminönü çarşısında askılı tepsiyle çay yetiştir. Tarayıcıdan, ücretsiz. Deliver tea in an Istanbul bazaar, free in your browser.">
 <meta property="og:image" content="https://milliontea.github.io/kapak.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=d33fabe5">
+<link rel="stylesheet" href="style.css?v=12399904">
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="ust"><div><strong id="cay">0</strong><span>/ 1.000.000 çay</span></div><div id="sag"><button id="para"><b id="paraT"></b><span>Yükselt</span><kbd>E</kbd></button><button id="bAy" aria-label="Durdur ve ayarlar"><svg viewBox="0 0 24 24"><path d="M10.300 3h3.400l.5 2.500 1.900.8 2.200-1.400 2.400 2.400-1.400 2.200.8 1.900 2.500.5v3.400l-2.500.5-.8 1.900 1.400 2.200-2.400 2.400-2.200-1.400-1.900.8-.5 2.500h-3.400l-.5-2.500-1.900-.8-2.200 1.400-2.400-2.400 1.400-2.200-.8-1.900-2.500-.5v-3.400l2.500-.5.8-1.900-1.400-2.200 2.400-2.400 2.200 1.400 1.900-.8z" transform="translate(1.200 .3) scale(.9)"/><circle cx="12" cy="12" r="3.200"/></svg><kbd>Esc</kbd></button></div></div>
-<div id="sips" aria-live="polite"></div><div id="alt" hidden><b></b><u></u></div><div id="ocak" hidden>Tepsiyi doldur</div>
+<div id="ust"><div><strong id="cay">0</strong><span data-en="/ 1,000,000 teas">/ 1.000.000 çay</span></div><div id="sag"><button id="para"><b id="paraT"></b><span data-en="Upgrade">Yükselt</span><kbd>E</kbd></button><button id="bAy" aria-label="Durdur ve ayarlar" data-ena="Pause and settings"><svg viewBox="0 0 24 24"><path d="M10.300 3h3.400l.5 2.500 1.900.8 2.200-1.400 2.400 2.400-1.400 2.200.8 1.900 2.500.5v3.400l-2.500.5-.8 1.900 1.400 2.200-2.400 2.400-2.200-1.400-1.900.8-.5 2.500h-3.400l-.5-2.500-1.900-.8-2.200 1.400-2.400-2.400 1.400-2.200-.8-1.900-2.500-.5v-3.400l2.500-.5.8-1.900-1.400-2.200 2.400-2.400 2.200 1.400 1.900-.8z" transform="translate(1.200 .3) scale(.9)"/><circle cx="12" cy="12" r="3.200"/></svg><kbd>Esc</kbd></button></div></div>
+<div id="sips" aria-live="polite"></div><div id="alt" hidden><b></b><u></u></div><div id="ocak" data-en="Fill your tray" hidden>Tepsiyi doldur</div>
 <div id="kenar" hidden></div><div id="olay" hidden><b id="olA"></b><span id="olS"></span><i></i></div><div id="duyuru" role="status" hidden><strong></strong><span></span></div>
 <div id="tep"></div><div id="ip" hidden></div><div id="joy" hidden><i></i></div>
-<section id="dukkan" class="pn" role="dialog" aria-label="Yükseltmeler" hidden><header><h2>Yükseltmeler</h2><b id="dpara"></b><button id="kapat" class="kpt" aria-label="Kapat">×</button></header><div id="dl"></div></section>
+<section id="dukkan" class="pn" role="dialog" aria-label="Yükseltmeler" data-ena="Upgrades" hidden><header><h2 data-en="Upgrades">Yükseltmeler</h2><b id="dpara"></b><button id="kapat" class="kpt" aria-label="Kapat" data-ena="Close">×</button></header><div id="dl"></div></section>
 <main id="menu" hidden>
-  <div id="mnU"><h1>Bir Milyon Çay</h1><p id="mnS"></p></div>
-  <div id="mnB"><button id="go">Oyna</button><div class="iki"><button id="mnY">Yenilikler</button><button id="mnA">Ayarlar</button></div><button id="mnG" hidden></button><small id="mnV"></small></div>
+  <div id="mnU"><h1 data-en="One&nbsp;Million Teas">Bir Milyon Çay</h1><p id="mnS"></p></div>
+  <div id="mnB"><button id="go" data-en="Play">Oyna</button><div class="iki"><button id="mnY" data-en="What’s new">Yenilikler</button><button id="mnA" data-en="Settings">Ayarlar</button></div><button id="mnG" hidden></button><div id="mnZ"><small id="mnV"></small><button id="mnD"></button></div></div>
 </main>
-<section id="panel" class="pn" role="dialog" aria-labelledby="pnB" hidden><header><h2 id="pnB"></h2><button id="pnK" class="kpt" aria-label="Kapat">×</button></header><div id="pnI"></div></section>
-<div id="yuk"><div class="b"><i></i></div><p id="yukT">Çay demleniyor…</p></div>
-<small id="hrt">Harita: © OpenStreetMap katkıcıları, Overture Maps</small>
-<script type="module" src="main.js?v=d33fabe5"></script>
+<section id="panel" class="pn" role="dialog" aria-labelledby="pnB" hidden><header><h2 id="pnB"></h2><button id="pnK" class="kpt" aria-label="Kapat" data-ena="Close">×</button></header><div id="pnI"></div></section>
+<div id="yuk"><div class="b"><i></i></div><p id="yukT" data-en="Brewing the tea…">Çay demleniyor…</p></div>
+<small id="hrt" data-en="Map: © OpenStreetMap contributors, Overture Maps">Harita: © OpenStreetMap katkıcıları, Overture Maps</small>
+<script>if (document.documentElement.lang == 'en') document.querySelectorAll('[data-en],[data-ena]').forEach(function (e) { if (e.dataset.en) e.textContent = e.dataset.en; if (e.dataset.ena) e.setAttribute('aria-label', e.dataset.ena); });</script>
+<script type="module" src="main.js?v=12399904"></script>
 </body>
 </html>
