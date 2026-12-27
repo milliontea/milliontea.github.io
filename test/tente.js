@@ -1,0 +1,2 @@
+// Dükkân önlerinde dışarı bakarken kamera tenteye takılıyor mu
+module.exports = async (p, shot) => { const N = process.env.N || 'k'; await p.evaluate(() => { CAY.pause(true); CAY.q(.6); CAY.start(); CAY.peds.length = 0; }); let i = 0; for (const n of [12, 60, 110]) { await p.evaluate(n => { const s = CAY.W.d.shops[n]; CAY.P.x = s[2] + s[4] * .3; CAY.P.z = -s[3] - s[5] * .3; CAY.yaw = Math.atan2(s[4], -s[5]); CAY.P.h = CAY.yaw; CAY.free = 9; for (let i = 0; i < 25; i++) { CAY.step(.03); CAY.draw(.03); } }, n); await shot(N + i++); } };
